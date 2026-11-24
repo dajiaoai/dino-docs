@@ -91,7 +91,7 @@ You can also email [support@dajiaoai.com](mailto:support@dajiaoai.com). We will 
 
 ### Can I request an invoice?
 
-Yes. Contact customer support to request an invoice.
+Yes. Contact customer support to request an invoice. Issuing an invoice takes 3–5 business days.
 
 ### Which resource pack is used first if I have more than one?
 
