@@ -437,6 +437,8 @@
 .math-case-carousel { position: relative; }
 
 .math-case-viewport {
+  /* Keep the cards' absolutely positioned screen-reader text inside the scroll container. */
+  position: relative;
   overflow-x: auto;
   padding-block: .25rem;
   overscroll-behavior-x: contain;
