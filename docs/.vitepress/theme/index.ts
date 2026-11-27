@@ -13,6 +13,7 @@ import DemoButton from './DemoButton.vue';
 import ProjectViewer from './ProjectViewer.vue';
 import CommunityQrCard from './CommunityQrCard.vue';
 import HomePlatform from './HomePlatform.vue';
+import MathExplainerLanding from './MathExplainerLanding.vue';
 import AnnouncementList from './AnnouncementList.vue';
 import AnnouncementArticleTags from './AnnouncementArticleTags.vue';
 import AnnouncementRelated from './AnnouncementRelated.vue';
@@ -47,6 +48,7 @@ export default {
     app.component('AgentPlayground', AgentPlayground);
     app.component('DemoButton', DemoButton);
     app.component('ProjectViewer', ProjectViewer);
+    app.component('MathExplainerLanding', MathExplainerLanding);
     app.component('AnnouncementList', AnnouncementList);
     app.component('RedirectPage', RedirectPage);
 

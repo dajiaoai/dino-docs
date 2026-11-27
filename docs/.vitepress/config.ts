@@ -267,7 +267,10 @@ export default defineConfig({
             },
             {
               text: 'Agent Skill',
-              items: [{ text: '安装大角几何 Skill', link: '/ai/skill/' }],
+              items: [
+                { text: '安装大角几何 Skill', link: '/ai/skill/' },
+                { text: '数学动态讲解 Skill', link: '/ai/skill/math-explainer' },
+              ],
             },
           ],
           '/api/': [
@@ -440,6 +443,10 @@ export default defineConfig({
                 {
                   text: 'Install the Dino-GSP Skill',
                   link: '/en/ai/skill/',
+                },
+                {
+                  text: 'Interactive Math Skill',
+                  link: '/en/ai/skill/math-explainer',
                 },
               ],
             },

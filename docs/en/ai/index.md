@@ -5,7 +5,7 @@ description: Use MCP to give AI agents Dino-GSP geometry capabilities, with guid
 
 # AI Access
 
-This section is for products and teams that already use large models, agents, copilots, or automated workflows. With MCP, AI can create, modify, inspect, and export geometry during conversations, reasoning, and automated execution.
+With MCP, AI can create, modify, inspect, and export geometry during conversations, reasoning, and automated workflows. To turn a math problem or concept into a classroom lesson, start with the [Interactive Math Skill](./skill/math-explainer) or [try the step-by-step demo](/en/math-explainer).
 
 ## Best-fit scenarios
 
@@ -33,5 +33,6 @@ MCP is the required integration that gives AI geometry operations. The Skill is 
 | --- | --- | --- |
 | [MCP Integration](./mcp/) | Your first integration | How to authorize, configure a client, and verify tools are available |
 | [Install the Dino-GSP Skill](./skill/) | MCP is ready; recommended | How to give an agent more reliable drawing rules and tool guidance |
+| [Interactive Math Skill](./skill/math-explainer) | You're preparing a math lesson | How to install the Skill, review a lesson plan, and get interactive HTML |
 | [Use Master Templates with MCP](./mcp/master-template) | You need a consistent visual style | How to apply templates to existing or future canvases |
 | [MCP Billing](./mcp/billing) | Before launch or cost evaluation | How tool calls are charged and how to top up |
