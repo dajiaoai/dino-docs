@@ -1,8 +1,15 @@
 ---
+title: 页面已迁移
+redirect: /features/math-explainer
 layout: page
-title: 数学动态讲解 Skill
-description: 把一道数学题做成课堂里可以逐步推进的交互课件。体验动态讲解，了解如何开始备课。
+sidebar: false
+search: false
+outline: false
+editLink: false
+lastUpdated: false
 communityWidget: false
 ---
 
-<MathExplainerLanding />
+<RedirectPage />
+
+[前往数学动态讲解](/features/math-explainer)

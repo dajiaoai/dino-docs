@@ -1,4 +1,4 @@
-export const announcementModules = ['sdk', 'api', 'mcp', 'console'] as const;
+export const announcementModules = ['sdk', 'api', 'mcp', 'skill', 'console'] as const;
 export type AnnouncementModule = (typeof announcementModules)[number];
 export type AnnouncementLocale = 'zh' | 'en';
 
@@ -9,6 +9,7 @@ export const announcementTopics = {
   'fonts-assets': { zh: '字体与素材', en: 'Fonts & Assets' },
   templates: { zh: '风格母版', en: 'Style Templates' },
   billing: { zh: '账户与计费', en: 'Account & Billing' },
+  teaching: { zh: '数学教学', en: 'Math Teaching' },
 } as const;
 export type AnnouncementTopic = keyof typeof announcementTopics;
 
@@ -27,6 +28,7 @@ export interface AnnouncementFilters {
 }
 
 export function moduleLabel(module: AnnouncementModule, locale: AnnouncementLocale): string {
+  if (module === 'skill') return 'Skill';
   return module === 'console' ? (locale === 'en' ? 'Console' : '控制台') : module.toUpperCase();
 }
 

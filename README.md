@@ -14,7 +14,7 @@ DinoDocs 是一个开放的数学几何平台，旨在为开发者和教育工�
 - [快速开始](#快速开始)
 - [部署指南](#部署指南)
   - [使用 Nginx](#使用-nginx)
-- [贡献指南](#贡献指南)
+- [落地页路径规范](#落地页路径规范)
 - [开源许可证](#开源许可证)
 
 ---
@@ -76,6 +76,24 @@ server {
     }
 }
 ```
+
+---
+
+## 落地页路径规范
+
+| 页面类型 | 路径 | 适用场景 |
+| --- | --- | --- |
+| 功能落地页 | `/features/<slug>` | 长期对外分享的功能介绍和体验。文案或页面改版时沿用原地址 |
+| 宣发专题 | `/campaigns/<slug>` | 限时推广专题，也可承载专题内的报名 |
+| 独立活动 | `/events/<slug>` | 有独立场次和报名流程的活动，每届使用独立地址 |
+
+- slug 统一使用小写英文、数字和短横线。按届复办的专题或活动用年份区分，例如 `2027-teacher-workshop`。中英文沿用同一 slug，英文地址加 `/en` 前缀。
+- 按公开路径放置 Markdown 文件。例如 `docs/features/math-explainer.md` 对应 `/features/math-explainer`，英文版放在 `docs/en/features/math-explainer.md`。对外链接省略 `.html` 和末尾斜杠。
+- 同一页面的投放渠道通过 UTM 参数区分，例如公众号二维码使用 `?utm_source=wechat&utm_medium=qr`。
+- 发布限时页面时，在发布 PR 中记录正式路径、负责人、结束日期和到期处理方式。活动结束后优先在原址展示已结束提示、回放或资料。
+- 已公开的路径永久迁移时，更新站内链接和站点地图，并在部署层配置保留查询参数的 HTTP 301。静态站可以复用 `redirect` frontmatter 和 `<RedirectPage />` 作为兼容入口，保留查询参数和锚点。
+
+数学动态讲解的正式入口为 `/features/math-explainer` 和 `/en/features/math-explainer`。原 `/math-explainer` 和 `/en/math-explainer` 分别跳转到各自的新版地址。
 
 ---
 

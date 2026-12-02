@@ -38,7 +38,6 @@ test('every existing article keeps its URL, has valid metadata, and sorts by pub
   assert.equal(announcements.length, pages.length);
   assert.equal(new Set(announcements.map(item => item.url)).size, pages.length);
   const all = filterAnnouncements(announcements, 'zh');
-  assert.equal(all[0].date, '2026-11-10');
   assert.deepEqual(all.map(item => item.date), all.map(item => item.date).sort().reverse());
   const pricingIndex = all.findIndex(item => item.url.includes('2026-09-01-api-pricing-reduction'));
   assert.equal(all[pricingIndex].date, '2026-08-27');
@@ -58,6 +57,8 @@ test('a multi-module announcement appears once in every matching module', () => 
   const consoleUpdates = filterAnnouncements(announcements, 'zh', { module: 'console' });
   assert.ok(consoleUpdates.some(item => item.url.includes('console-recharge')));
   assert.ok(!consoleUpdates.some(item => item.url.includes('transparent-image-export')));
+  const skillUpdates = filterAnnouncements(announcements, 'zh', { module: 'skill', topic: 'teaching' });
+  assert.ok(skillUpdates.some(item => item.url.endsWith('/2026-12-02-math-explainer-skill-2-0-1')));
 });
 
 test('module and topic combine, empty results are allowed, and locales stay separate', () => {

@@ -7,7 +7,7 @@ description: 用 dino-math-explainer 把数学题或知识点做成可分步演�
 
 给 Agent 一道数学题或一个知识点。确认教学方案后，就能生成可在浏览器里分步演示的交互课件。
 
-<a href="/math-explainer" target="_blank" rel="noopener noreferrer" class="vp-external-link-icon">体验分步讲解</a> · <a href="https://github.com/dajiaoai/dino-math-explainer/tree/main" target="_blank" rel="noopener noreferrer" class="vp-external-link-icon">查看安装说明</a>
+<a href="/features/math-explainer" target="_blank" rel="noopener noreferrer" class="vp-external-link-icon">体验分步讲解</a> · <a href="https://github.com/dajiaoai/dino-math-explainer/tree/main" target="_blank" rel="noopener noreferrer" class="vp-external-link-icon">查看安装说明</a>
 
 <img src="/images/math-explainer-workbuddy-guide.webp" width="1620" height="540" alt="数学动态讲解的三个步骤：安装、选择技能和生成课堂练习">
 

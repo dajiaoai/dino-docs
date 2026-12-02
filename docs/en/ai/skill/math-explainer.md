@@ -7,7 +7,7 @@ description: Install dino-math-explainer to turn math problems or concepts into 
 
 `dino-math-explainer` helps teachers prepare K–12 math lessons. Give your agent a problem or concept and it will draft learning goals, a sequence of reasoning, and questions for the class. After you review the plan, the agent builds a lesson you can step through in a browser.
 
-<a href="/en/math-explainer" target="_blank" rel="noopener noreferrer" class="vp-external-link-icon">Try the interactive demo</a> · <a href="https://github.com/dajiaoai/dino-math-explainer/blob/main/README.en.md" target="_blank" rel="noopener noreferrer" class="vp-external-link-icon">View the Skill repository and installation guide</a>
+<a href="/en/features/math-explainer" target="_blank" rel="noopener noreferrer" class="vp-external-link-icon">Try the interactive demo</a> · <a href="https://github.com/dajiaoai/dino-math-explainer/blob/main/README.en.md" target="_blank" rel="noopener noreferrer" class="vp-external-link-icon">View the Skill repository and installation guide</a>
 
 <img src="/images/math-explainer-workbuddy-guide-en.webp" width="1620" height="540" alt="WorkBuddy guide showing how to install dino-math-explainer, search for Interactive Math, and draft a lesson on inverse proportion">
 

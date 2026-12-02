@@ -5,7 +5,7 @@ description: 通过 MCP 让 AI Agent 调用大角几何能力；了解授权、S
 
 # AI 接入
 
-通过 MCP，AI 可以在对话、推理和自动执行流程中直接创建、修改、查询和导出几何图形。如果你想把一道题或一个知识点做成课堂课件，可以直接从 [数学动态讲解 Skill](./skill/math-explainer) 开始，也可以先[体验分步讲解](/math-explainer)。
+通过 MCP，AI 可以在对话、推理和自动执行流程中直接创建、修改、查询和导出几何图形。如果你想把一道题或一个知识点做成课堂课件，可以直接从 [数学动态讲解 Skill](./skill/math-explainer) 开始，也可以先[体验分步讲解](/features/math-explainer)。
 
 ## 适合什么场景
 

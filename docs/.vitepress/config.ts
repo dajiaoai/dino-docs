@@ -125,6 +125,7 @@ export default defineConfig({
     transformItems: (items) =>
       items.filter(
         (item) =>
+          !/^(en\/)?math-explainer(\.html)?$/.test(item.url) &&
           !/^(en\/)?reference\/(master-template|consistent-image-export)(\.html)?$/.test(
             item.url,
           ),

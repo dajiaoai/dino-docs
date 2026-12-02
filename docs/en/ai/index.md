@@ -5,7 +5,7 @@ description: Use MCP to give AI agents Dino-GSP geometry capabilities, with guid
 
 # AI Access
 
-With MCP, AI can create, modify, inspect, and export geometry during conversations, reasoning, and automated workflows. To turn a math problem or concept into a classroom lesson, start with the [Interactive Math Skill](./skill/math-explainer) or [try the step-by-step demo](/en/math-explainer).
+With MCP, AI can create, modify, inspect, and export geometry during conversations, reasoning, and automated workflows. To turn a math problem or concept into a classroom lesson, start with the [Interactive Math Skill](./skill/math-explainer) or [try the step-by-step demo](/en/features/math-explainer).
 
 ## Best-fit scenarios
 
