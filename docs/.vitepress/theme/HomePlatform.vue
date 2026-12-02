@@ -170,24 +170,25 @@ const demoHref = computed(() =>
           <p>{{ isEnglish ? 'Professional dynamic geometry for your product.' : '将专业动态几何能力接入你的产品。' }}</p>
         </div>
 
-        <div class="home-footer__links">
+        <nav class="home-footer__links" :aria-label="isEnglish ? 'Footer links' : '页脚链接'">
           <div>
-            <p>{{ isEnglish ? 'PRODUCT' : '产品能力' }}</p>
-            <a :href="isEnglish ? '/en/sdk/' : '/sdk/'" target="_blank" rel="noreferrer">SDK</a>
-            <a :href="isEnglish ? '/en/api/' : '/api/'" target="_blank" rel="noreferrer">HTTP API</a>
-            <a :href="isEnglish ? '/en/ai/' : '/ai/'" target="_blank" rel="noreferrer">MCP / AI</a>
+            <h2>{{ isEnglish ? 'Platform Capabilities' : '开放平台能力' }}</h2>
+            <a :href="isEnglish ? '/en/guide/capabilities' : '/guide/capabilities'" target="_blank" rel="noreferrer">{{ isEnglish ? 'Capabilities Overview' : '能力总览' }}</a>
+            <a :href="isEnglish ? '/en/sdk/' : '/sdk/'" target="_blank" rel="noreferrer">{{ isEnglish ? 'SDK Access (Math Canvas)' : 'SDK 接入（数学画板）' }}</a>
+            <a :href="isEnglish ? '/en/api/' : '/api/'" target="_blank" rel="noreferrer">{{ isEnglish ? 'API Access (AI Generation)' : 'API 接入（智能生成）' }}</a>
+            <a :href="isEnglish ? '/en/ai/' : '/ai/'" target="_blank" rel="noreferrer">{{ isEnglish ? 'AI Access (MCP / Skill)' : 'AI 接入（MCP / Skill）' }}</a>
           </div>
           <div>
-            <p>{{ isEnglish ? 'RESOURCES' : '开发资源' }}</p>
-            <a :href="isEnglish ? '/en/guide/capabilities' : '/guide/capabilities'" target="_blank" rel="noreferrer">{{ isEnglish ? 'Capabilities' : '能力总览' }}</a>
+            <h2>{{ isEnglish ? 'Other Products' : '其他产品' }}</h2>
+            <a href="https://dajiaoai.com" target="_blank" rel="noreferrer">{{ isEnglish ? 'Dino-GSP' : '大角几何画板' }}</a>
+          </div>
+          <div>
+            <h2>{{ isEnglish ? 'Resources and Support' : '资源与支持' }}</h2>
             <a :href="isEnglish ? '/en/announcements/' : '/announcements/'" target="_blank" rel="noreferrer">{{ isEnglish ? 'Updates' : '更新公告' }}</a>
             <a href="https://github.com/dajiaoai/" target="_blank" rel="noreferrer">GitHub</a>
-          </div>
-          <div>
-            <p>{{ isEnglish ? 'SUPPORT' : '支持与合作' }}</p>
             <a :href="isEnglish ? '/en/CONTACT' : '/CONTACT'" target="_blank" rel="noreferrer">{{ isEnglish ? 'Contact us' : '联系我们' }}</a>
           </div>
-        </div>
+        </nav>
       </div>
       <div class="home-footer__bottom">
         <span>© {{ new Date().getFullYear() }} {{ isEnglish ? 'Dino-GSP' : '大角几何' }}</span>
@@ -199,7 +200,6 @@ const demoHref = computed(() =>
             rel="noreferrer"
           >浙公网安备33010502012478号</a>
         </span>
-        <a href="https://dajiaoai.com" target="_blank" rel="noreferrer">{{ isEnglish ? 'Main Site' : '访问主站' }}</a>
       </div>
     </footer>
   </div>

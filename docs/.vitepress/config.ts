@@ -202,9 +202,9 @@ export default defineConfig({
           {
             text: '接入',
             items: [
-              { text: 'SDK 接入', link: '/sdk/' },
-              { text: 'API 接入', link: '/api/' },
-              { text: 'AI 接入', link: '/ai/' },
+              { text: 'SDK 接入（数学画板）', link: '/sdk/' },
+              { text: 'API 接入（智能生成）', link: '/api/' },
+              { text: 'AI 接入（MCP / Skill）', link: '/ai/' },
               { text: '通用规范', link: '/reference/' },
               { text: '教程', link: '/tutorials/' },
             ],
@@ -215,7 +215,6 @@ export default defineConfig({
             text: '控制台',
             link: 'https://open.dajiaoai.com/console/dashboard',
           },
-          { text: '主站', link: 'https://dajiaoai.com' },
         ],
         sidebar: withCollapsibleSidebarGroups({
           '/guide/': [
@@ -255,7 +254,7 @@ export default defineConfig({
           ],
           '/ai/': [
             {
-              text: 'AI 接入',
+              text: 'AI 接入（MCP / Skill）',
               items: [{ text: '概览', link: '/ai/' }],
             },
             {
@@ -370,9 +369,9 @@ export default defineConfig({
           {
             text: 'Access',
             items: [
-              { text: 'SDK Access', link: '/en/sdk/' },
-              { text: 'API Access', link: '/en/api/' },
-              { text: 'AI Access', link: '/en/ai/' },
+              { text: 'SDK Access (Math Canvas)', link: '/en/sdk/' },
+              { text: 'API Access (AI Generation)', link: '/en/api/' },
+              { text: 'AI Access (MCP / Skill)', link: '/en/ai/' },
               { text: 'Common Standards', link: '/en/reference/' },
               { text: 'Tutorials', link: '/en/tutorials/' },
             ],
@@ -383,7 +382,6 @@ export default defineConfig({
             link: 'https://open.dajiaoai.com/console/dashboard',
           },
           { text: 'Contact', link: '/en/CONTACT' },
-          { text: 'Main Site', link: 'https://dajiaoai.com' },
         ],
         sidebar: withCollapsibleSidebarGroups({
           '/en/guide/': [
@@ -426,7 +424,7 @@ export default defineConfig({
           ],
           '/en/ai/': [
             {
-              text: 'AI Access',
+              text: 'AI Access (MCP / Skill)',
               items: [{ text: 'Overview', link: '/en/ai/' }],
             },
             {
