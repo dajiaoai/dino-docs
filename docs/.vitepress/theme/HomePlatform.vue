@@ -157,9 +157,15 @@ const demoHref = computed(() =>
     <footer class="home-footer">
       <div class="home-footer__inner">
         <div class="home-footer__brand">
-          <a class="home-footer__logo" href="/" target="_blank" rel="noreferrer" aria-label="大角几何开放平台首页">
+          <a
+            class="home-footer__logo"
+            :href="isEnglish ? '/en/' : '/'"
+            target="_blank"
+            rel="noreferrer"
+            :aria-label="isEnglish ? 'Dino Open Platform home' : '大角开放平台首页'"
+          >
             <img src="/logo.svg" alt="" width="28" height="28" />
-            <span>{{ isEnglish ? 'Dino-GSP Open Platform' : '大角几何开放平台' }}</span>
+            <span>{{ isEnglish ? 'Dino Open Platform' : '大角开放平台' }}</span>
           </a>
           <p>{{ isEnglish ? 'Professional dynamic geometry for your product.' : '将专业动态几何能力接入你的产品。' }}</p>
         </div>

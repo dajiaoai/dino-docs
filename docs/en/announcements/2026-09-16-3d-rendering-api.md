@@ -18,7 +18,7 @@ The 3D API parameters and request example in this announcement are deprecated. S
 - Affected users: Developers using the render API
 - Action required: Use `POST /api/render/v2` to render 3D slides
 
-The Dino-GSP Open Platform render API now supports 3D geometry slides. Following 3D image export support in MCP and the SDK, developers can submit complete project content through the HTTP API, render a selected 3D slide as PNG, and receive an image URL and metadata for question banks, teaching materials, and batch image workflows.
+The Dino Open Platform render API now supports 3D geometry slides. Following 3D image export support in MCP and the SDK, developers can submit complete project content through the HTTP API, render a selected 3D slide as PNG, and receive an image URL and metadata for question banks, teaching materials, and batch image workflows.
 
 ## New capabilities
 

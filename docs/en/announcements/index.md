@@ -1,6 +1,6 @@
 ---
 title: Updates
-description: Product updates, capability releases, billing changes, maintenance notices, and usage notes for the Dino-GSP Open Platform
+description: Product updates, capability releases, billing changes, maintenance notices, and usage notes for the Dino Open Platform
 outline: false
 prev: false
 next: false

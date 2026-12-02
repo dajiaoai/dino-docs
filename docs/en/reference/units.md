@@ -5,7 +5,7 @@ description: The px unit standard and px/pt converter for font sizes and line wi
 
 # Size Units and Conversion
 
-When you set font sizes, line widths, or exported image dimensions through the Dino-GSP Open Platform, the relevant parameters generally use `px`. If your design file, typesetting software, or print specification uses `pt`, convert those values to `px` before passing them to Dino-GSP.
+When you set font sizes, line widths, or exported image dimensions through the Dino Open Platform, the relevant parameters generally use `px`. If your design file, typesetting software, or print specification uses `pt`, convert those values to `px` before passing them to Dino-GSP.
 
 ::: tip Quick answer
 - Setting font size, line width, or the displayed size of a point or marker: use px.

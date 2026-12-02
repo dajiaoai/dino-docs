@@ -1,11 +1,11 @@
 ---
 title: 鉴权说明
-description: 描述大角几何开放平台 API 的鉴权方式和常见错误处理。
+description: 描述大角开放平台 API 的鉴权方式和常见错误处理。
 ---
 
 # 鉴权说明
 
-大角几何开放平台 API 使用 Bearer API Key 进行鉴权。
+大角开放平台 API 使用 Bearer API Key 进行鉴权。
 
 ## 获取 API Key
 

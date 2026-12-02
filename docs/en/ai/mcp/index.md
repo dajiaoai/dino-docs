@@ -24,7 +24,7 @@ Before connecting to MCP, you need to obtain a valid Bearer Token from the conso
 
 The process is:
 
-1. Open the <a href="https://open.dajiaoai.com/console/dashboard" target="_blank" rel="noreferrer">Dino-GSP Open Platform console</a>.
+1. Open the <a href="https://open.dajiaoai.com/console/dashboard" target="_blank" rel="noreferrer">Dino Open Platform console</a>.
 2. Register an application.
 3. Add an API key under that application.
 4. Use the generated API key as the Bearer Token in the request header: `Authorization: Bearer YOUR_TOKEN_HERE`

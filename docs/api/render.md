@@ -1,6 +1,6 @@
 ---
 title: 渲染接口
-description: 描述大角几何开放平台 HTTP 渲染接口，支持 PNG、SVG 和 TikZ 导出。
+description: 描述大角开放平台 HTTP 渲染接口，支持 PNG、SVG 和 TikZ 导出。
 ---
 
 # 渲染接口

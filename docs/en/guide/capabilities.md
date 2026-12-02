@@ -1,6 +1,6 @@
 ---
 title: Capabilities
-description: Understand Dino-GSP Open Platform through customer-facing capability units, linked to scenarios and example integrations
+description: Understand Dino Open Platform through customer-facing capability units, linked to scenarios and example integrations
 ---
 
 # Capabilities

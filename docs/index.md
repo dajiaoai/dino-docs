@@ -1,11 +1,11 @@
 ---
 layout: home
-title: 大角几何开放平台
+title: 大角开放平台
 titleTemplate: ":title|官网"
-description: 面向开发者与合作伙伴的几何开放平台，涵盖嵌入式 SDK、接口服务与 AI 几何能力
+description: 面向开发者与合作伙伴的大角开放平台，涵盖嵌入式 SDK、接口服务与 AI 几何能力
 
 hero:
-  name: '大角几何'
+  name: '大角'
   text: '开放平台'
   tagline: 提供嵌入式画板、服务端 API 与 AI Agent 工具链，覆盖内容生产、交互展示与自动化生成。
   image:

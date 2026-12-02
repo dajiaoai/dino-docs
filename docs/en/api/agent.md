@@ -1,13 +1,13 @@
 ---
 title: Intelligent Image Generation Overview
-description: Describe Dino Geometry open platform intelligent image generation API, including task creation, listing, and details.
+description: Describe Dino Open Platform intelligent image generation API, including task creation, listing, and details.
 ---
 
 # Intelligent Image Generation Overview
 
 **Base URL:** `https://api.dajiaoai.com`
 
-This document describes the Agent task API provided by the Dino Geometry Open Platform.
+This document describes the Agent task API provided by the Dino Open Platform.
 
 The Intelligent Image Generation API works asynchronously: the creation request returns a `taskId` immediately, and you poll the task detail endpoint to retrieve the result once generation is complete.
 

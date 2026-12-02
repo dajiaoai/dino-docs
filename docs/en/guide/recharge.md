@@ -1,6 +1,6 @@
 ---
 title: How to Top Up
-description: Purchase resource packs, make payments, and learn about point usage and refund policies in the Dino-GSP Open Platform console
+description: Purchase resource packs, make payments, and learn about point usage and refund policies in the Dino Open Platform console
 ---
 
 # How to Top Up

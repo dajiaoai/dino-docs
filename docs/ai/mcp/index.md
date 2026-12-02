@@ -25,7 +25,7 @@ MCP（Model Context Protocol）让支持该协议的 AI 客户端直接调用大
 
 获取流程如下：
 
-1. 进入<a href="https://open.dajiaoai.com/console/dashboard" target="_blank" rel="noreferrer">大角几何开放平台控制台</a>。
+1. 进入<a href="https://open.dajiaoai.com/console/dashboard" target="_blank" rel="noreferrer">大角开放平台控制台</a>。
 2. 注册应用。
 3. 在应用中添加 API Key。
 4. 将生成的 API Key 作为 Bearer Token 使用，写入请求头：`Authorization: Bearer YOUR_TOKEN_HERE`

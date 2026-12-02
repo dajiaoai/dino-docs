@@ -1,11 +1,11 @@
 ---
 title: Authentication
-description: Describe Dino Geometry Open Platform API authentication and common error handling.
+description: Describe Dino Open Platform API authentication and common error handling.
 ---
 
 # Authentication
 
-Dino Geometry Open Platform APIs use Bearer API Key authentication.
+Dino Open Platform APIs use Bearer API Key authentication.
 
 ## Getting an API Key
 

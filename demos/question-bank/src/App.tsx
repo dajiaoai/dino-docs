@@ -364,7 +364,7 @@ export default function App() {
   return (
     <div className={`app-shell${isEmbeddedWorkspace ? " is-embedded" : ""}`}>
       <header className="topbar">
-        <a className="brand" href="/" aria-label="返回大角几何开放平台">
+        <a className="brand" href="/" aria-label="返回大角开放平台">
           <span className="brand-mark">
             <img
               src="https://dl.easeplay.vip/algeo/685b4c2009d5753784ebe7df/5fd02c34-logo.svg"
@@ -373,7 +373,7 @@ export default function App() {
               height="36"
             />
           </span>
-          <span>大角几何</span>
+          <span>大角开放平台</span>
           <span className="brand-divider" />
           <strong>题库生产工作台</strong>
         </a>

@@ -151,7 +151,7 @@ app.post('/api/algeo-ai/chat', async (req, res) => {
 
 ## 5. Dino-GSP AI Drawing API
 
-The host backend calls the Dino-GSP Open Platform embedded-mode AI drawing API. The API returns a standard SSE stream that can be passed back to the frontend and then into `editor.ai.consumeStream()`.
+The host backend calls the Dino Open Platform embedded-mode AI drawing API. The API returns a standard SSE stream that can be passed back to the frontend and then into `editor.ai.consumeStream()`.
 
 | Method | Path | Description |
 | --- | --- | --- |
@@ -266,7 +266,7 @@ The browser only sends `payload` to the host backend; it should not directly acc
 
 SDK AI Chat is a bridge capability. The SDK forwards AI requests from the editor to the host and forwards Dino-GSP backend streaming results, returned through the host, back to the editor.
 
-Actual cost follows the Dino-GSP Open Platform AI billing rules. The host backend may additionally enforce its own user quota, plan, or business-side billing display.
+Actual cost follows the Dino Open Platform AI billing rules. The host backend may additionally enforce its own user quota, plan, or business-side billing display.
 
 | Billing Layer                     | Notes                                                                 |
 | --------------------------------- | --------------------------------------------------------------------- |

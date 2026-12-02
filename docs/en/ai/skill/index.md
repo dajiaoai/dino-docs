@@ -18,7 +18,7 @@ Installing the Skill does not require your API key. Enter the key only in your c
 Before you begin, make sure that:
 
 - Your AI client supports Agent Skills and remote MCP servers
-- You have created an application in the Dino-GSP Open Platform and obtained an API key
+- You have created an application in the Dino Open Platform and obtained an API key
 - Dino-GSP MCP is connected and its tools are available in your client
 
 Skill installation and loading vary by client. Follow your client's documentation where its workflow differs.

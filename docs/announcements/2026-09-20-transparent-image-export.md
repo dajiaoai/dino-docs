@@ -14,7 +14,7 @@ topics: [export]
 - 影响范围：使用 SDK、MCP 与 HTTP API 导出图片的开发者
 - 是否需要操作：现有接入无需修改；需要透明背景时传入 `transparent: true`，SDK 请使用 `2.14.0` 或更高版本
 
-大角几何开放平台现已支持透明背景图片导出。通过 SDK、MCP 或 HTTP API 导出图片时，可使用统一的可选参数 `transparent?: boolean` 跳过背景色填充，方便将几何图嵌入课件、题库或不同底色的页面。
+大角开放平台现已支持透明背景图片导出。通过 SDK、MCP 或 HTTP API 导出图片时，可使用统一的可选参数 `transparent?: boolean` 跳过背景色填充，方便将几何图嵌入课件、题库或不同底色的页面。
 
 ## 效果演示
 

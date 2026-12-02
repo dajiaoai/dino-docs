@@ -1,6 +1,6 @@
-# DinoDocs 开放平台
+# 大角开放平台
 
-DinoDocs 是一个开放的数学几何平台，旨在为开发者和教育工作者提供强大的工具和文档支持。
+大角开放平台是一个开放的数学几何平台，旨在为开发者和教育工作者提供强大的工具和文档支持。
 
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -21,7 +21,7 @@ DinoDocs 是一个开放的数学几何平台，旨在为开发者和教育工�
 
 ## 项目简介
 
-DinoDocs 提供了一个现代化的几何计算平台，支持在线部署和多语言文档，帮助用户快速上手并应用于实际场景。
+大角开放平台提供了一个现代化的几何计算平台，支持在线部署和多语言文档，帮助用户快速上手并应用于实际场景。
 
 > **✨ 特性亮点：**
 >

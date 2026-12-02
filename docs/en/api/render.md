@@ -1,6 +1,6 @@
 ---
 title: Render API
-description: Describe the Dino Geometry Open Platform HTTP render API that supports PNG, SVG, and TikZ exports.
+description: Describe the Dino Open Platform HTTP render API that supports PNG, SVG, and TikZ exports.
 ---
 
 # Render API

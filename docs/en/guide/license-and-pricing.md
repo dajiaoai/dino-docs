@@ -1,11 +1,11 @@
 ---
 title: Licensing & Pricing
-description: Find licensing and pricing information for the Dino-GSP Open Platform SDK, MCP, and HTTP APIs
+description: Find licensing and pricing information for the Dino Open Platform SDK, MCP, and HTTP APIs
 ---
 
 # Licensing & Pricing
 
-Dino-GSP Open Platform uses different licensing and pricing models depending on how you integrate its capabilities. Choose the option you plan to use for details.
+Dino Open Platform uses different licensing and pricing models depending on how you integrate its capabilities. Choose the option you plan to use for details.
 
 ## Embedded SDK
 

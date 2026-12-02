@@ -5,7 +5,7 @@ description: 使用新版 SDK 入口快速创建演示模式或编辑模式实�
 
 # SDK 2.x 快速开始
 
-本指南旨在帮助您快速掌握如何在大角几何开放平台中集成内嵌式几何画板。
+本指南旨在帮助您快速掌握如何在大角开放平台中集成内嵌式几何画板。
 
 <iframe
   src="https://dajiaoai.com/embed/edit/YTVJDQZR/33TA3484"
@@ -108,7 +108,7 @@ const editor = await create(container, {
 
 正式接入演示或编辑模式时，使用 `auth.appId` 完成应用鉴权。
 
-1. **访问开发者控制台**：前往 [大角几何开放平台控制台](https://open.dajiaoai.com/console/dashboard)
+1. **访问开发者控制台**：前往 [大角开放平台控制台](https://open.dajiaoai.com/console/dashboard)
 2. **注册应用**：在[控制台](https://open.dajiaoai.com/console)中创建新应用并填写应用信息
 3. **获取凭证**：系统会生成您的 `appId`，复制该 ID 并配置到 `auth: { appId: '您的 appId' }`
 

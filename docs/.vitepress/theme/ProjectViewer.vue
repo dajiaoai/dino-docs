@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
 <template>
   <main class="project-viewer" data-no-track>
     <aside class="console" aria-label="工程操作台">
-      <a class="brand" href="/">大角几何 <span>开放平台 ↗</span></a>
+      <a class="brand" href="/">大角开放平台<span aria-hidden="true">↗</span></a>
       <section>
         <h2>打开工程</h2>
         <form @submit.prevent="openRemote">

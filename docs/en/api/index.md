@@ -5,7 +5,7 @@ description: API access overview, including render and async agent task APIs.
 
 # API Access
 
-The Dino Geometry Open Platform provides HTTP APIs for integrating AI geometry generation and rendering into your application.
+The Dino Open Platform provides HTTP APIs for integrating AI geometry generation and rendering into your application.
 
 ## Capabilities
 

@@ -1,7 +1,7 @@
 <template>
   <h1 class="hero-name">
     <span class="hero-name-clip">{{ nameText }}</span>
-    <span class="hero-name-text"> {{ textText }}</span>
+    <span class="hero-name-text">{{ isEn ? ' ' : '' }}{{ textText }}</span>
   </h1>
   <p class="hero-tagline">
     {{ displayed }}<span class="tw-cursor" :class="{ blink: done }">|</span>
@@ -15,7 +15,7 @@ import { useData } from 'vitepress';
 const { lang } = useData();
 const isEn = lang.value.startsWith('en');
 
-const nameText = isEn ? 'Dino-GSP' : '大角几何';
+const nameText = isEn ? 'Dino' : '大角';
 const textText = isEn ? 'Open Platform' : '开放平台';
 const fullTagline = isEn
   ? 'Embedded canvas, server-side APIs, and AI Agent tooling for content creation, interactive experiences, and automation.'

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "大角几何开放平台 - SDK、协议层、文档站",
+  "description": "大角开放平台 - SDK、协议层、文档站",
   "workspaces": [
     "demos/*",
     "packages/*"

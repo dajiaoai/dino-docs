@@ -30,7 +30,7 @@ Embedded editor AI drawing is bridged by the SDK. Actual billing is based on AI 
 
 | Layer | Notes |
 | --- | --- |
-| Charged account | The application account that calls Dino-GSP Open Platform AI capabilities |
+| Charged account | The application account that calls Dino Open Platform AI capabilities |
 | Charge timing | Any request that produces AI token usage is charged by actual consumption; failure, cancellation, or disconnection does not automatically mean no charge |
 | Pricing basis | Calculated by actual token `usage × model` price |
 | Usage visibility | Call records and point consumption are available in the Open Platform console application details |

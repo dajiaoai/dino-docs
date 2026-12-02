@@ -1,6 +1,6 @@
 ---
 title: Platform Overview
-description: Understand what Dino-GSP Open Platform offers, who it is for, and how to evaluate integration
+description: Understand what Dino Open Platform offers, who it is for, and how to evaluate integration
 ---
 
 # Platform Overview
@@ -11,7 +11,7 @@ Dino-GSP is a **geometry sketchpad for the new era of education**.
 
 In traditional teaching, mathematics often appears as static formulas and figures on a page. Dino-GSP is dedicated to transforming abstract mathematical logic into dynamic, interactive, and explorable experiences. We focus not only on the precise rendering of geometric figures, but also on the digital expression of teaching intent — making it easier for teachers to create content and helping students intuitively understand the essence of mathematics.
 
-## Dino-GSP Open Platform
+## Dino Open Platform
 
 The Open Platform is the standardized output channel for Dino-GSP technology, designed to empower a wide range of **education professionals**.
 

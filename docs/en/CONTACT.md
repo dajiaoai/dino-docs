@@ -1,6 +1,6 @@
 ---
 title: Contact
-description: Contact Dino-GSP Open Platform for business inquiries, community access, and platform updates
+description: Contact Dino Open Platform for business inquiries, community access, and platform updates
 ---
 
 # Contact
@@ -17,13 +17,13 @@ Or email support@dajiaoai.com with a description of the issue, and we will respo
 
 ## 📢 Community
 
-You are welcome to join the Dino-GSP Open Platform community group for:
+You are welcome to join the Dino Open Platform community group for:
 
 - Product updates and platform progress
 - Discussions around SDK, REPL, and open capabilities
 - Exchanges with the team and ecosystem partners
 
-<img src="https://dl.easeplay.vip/algeo/685b4c2009d5753784ebe7df/3adfd830-ef1af4b4-f714-447f-8010-ee698f6104c3.jpg" alt="Dino-GSP Open Platform community QR code" style="height: 226px; width: auto;" />
+<img src="https://dl.easeplay.vip/algeo/685b4c2009d5753784ebe7df/3adfd830-ef1af4b4-f714-447f-8010-ee698f6104c3.jpg" alt="Dino Open Platform community QR code" style="height: 226px; width: auto;" />
 
 If the QR code has expired or cannot be scanned, please email business@dajiaoai.com with the subject line "Open Platform Community Request".
 
@@ -31,7 +31,7 @@ If the QR code has expired or cannot be scanned, please email business@dajiaoai.
 
 Typical scenarios include:
 
-- Evaluating an integration with Dino-GSP Open Platform
+- Evaluating an integration with Dino Open Platform
 - Asking about commercial licensing, cooperation models, or service boundaries
 - Exploring deeper capability access, joint solutions, or enterprise support
 

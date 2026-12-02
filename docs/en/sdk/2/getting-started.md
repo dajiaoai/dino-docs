@@ -108,7 +108,7 @@ unified entry point, place mode-specific options under `editor` or `presentation
 
 Use `auth.appId` to authorize a registered presentation or editor integration.
 
-1. **Access Developer Console**: Go to the [Dino-GSP Open Platform Console](https://open.dajiaoai.com/console/dashboard)
+1. **Access Developer Console**: Go to the [Dino Open Platform Console](https://open.dajiaoai.com/console/dashboard)
 2. **Register Application**: Create a new application in the [console](https://open.dajiaoai.com/console) and fill in the application details
 3. **Retrieve Credentials**: The system will generate your `appId`. Copy this ID and configure it as `auth: { appId: 'your appId' }`
 

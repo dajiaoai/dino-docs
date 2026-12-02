@@ -14,7 +14,7 @@ topics: [export]
 - Affected users: Developers exporting images through the SDK, MCP, and HTTP API
 - Action required: Existing integrations need no changes. Pass `transparent: true` for transparent backgrounds; SDK users need version `2.14.0` or later
 
-The Dino-GSP Open Platform now supports transparent image export. The SDK, MCP, and HTTP API share an optional `transparent?: boolean` parameter that skips background color filling, making it easier to embed geometry images in teaching materials, question banks, and pages with different background colors.
+The Dino Open Platform now supports transparent image export. The SDK, MCP, and HTTP API share an optional `transparent?: boolean` parameter that skips background color filling, making it easier to embed geometry images in teaching materials, question banks, and pages with different background colors.
 
 ## Preview
 

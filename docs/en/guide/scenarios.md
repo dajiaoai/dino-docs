@@ -1,6 +1,6 @@
 ---
 title: Scenarios
-description: Understand Dino-GSP Open Platform from business scenarios first, with recommended capability units and example integrations
+description: Understand Dino Open Platform from business scenarios first, with recommended capability units and example integrations
 ---
 
 # Scenarios

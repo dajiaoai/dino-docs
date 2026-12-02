@@ -1,6 +1,6 @@
 ---
 title: 公告中心
-description: 大角几何开放平台的能力上新、计费调整、维护通知与使用说明
+description: 大角开放平台的能力上新、计费调整、维护通知与使用说明
 outline: false
 prev: false
 next: false

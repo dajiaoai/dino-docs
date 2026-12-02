@@ -90,14 +90,13 @@ export default defineConfig({
     ['link', { rel: 'icon', href: '/favicon.ico' }],
     ['meta', { name: 'theme-color', content: '#3c8772' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:site_name', content: '大角几何开放平台' }],
     ['meta', { property: 'og:image', content: `${HOSTNAME}/og-image.png` }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
-  title: '大角几何开放平台',
-  titleTemplate: ':title | 大角几何开放平台',
+  title: '大角开放平台',
+  titleTemplate: ':title | 大角开放平台',
   description:
-    '大角几何开放平台：SDK 接入嵌入式几何画板，规划中接口服务、AI 几何能力等',
+    '大角开放平台：SDK 接入嵌入式几何画板，规划中接口服务、AI 几何能力等',
   base: '/',
   cleanUrls: true,
   vite: {
@@ -131,7 +130,7 @@ export default defineConfig({
           ),
       ),
   },
-  transformHead({ page, pageData, title, description }) {
+  transformHead({ page, pageData, title, description, siteData }) {
     const redirect = pageData.frontmatter?.redirect as string | undefined;
     const canonical = redirect
       ? `${HOSTNAME}${redirect}`
@@ -141,6 +140,7 @@ export default defineConfig({
     const head: HeadConfig[] = [
       ['link', { rel: 'canonical', href: canonical }],
       ['meta', { property: 'og:url', content: canonical }],
+      ['meta', { property: 'og:site_name', content: siteData.title }],
       ['meta', { property: 'og:title', content: ogTitle }],
       ['meta', { property: 'og:description', content: ogDesc }],
       ['meta', { name: 'twitter:title', content: ogTitle }],
@@ -359,10 +359,12 @@ export default defineConfig({
       label: 'English',
       lang: 'en',
       link: '/en/',
-      title: 'Dino-GSP Open Platform',
+      title: 'Dino Open Platform',
+      titleTemplate: ':title | Dino Open Platform',
       description:
-        'Dino-GSP Open Platform: SDK for embedded geometry canvas, planned API services, AI geometry capabilities, and more',
+        'Dino Open Platform: SDK for embedded geometry canvas, planned API services, AI geometry capabilities, and more',
       themeConfig: {
+        logo: { src: '/logo.svg', width: 24, height: 24, alt: 'Dino Open Platform' },
         nav: [
           { text: 'Guide', link: '/en/guide/' },
           {
@@ -541,7 +543,7 @@ export default defineConfig({
     },
   },
   themeConfig: {
-    logo: { src: '/logo.svg', width: 24, height: 24, alt: '大角几何' },
+    logo: { src: '/logo.svg', width: 24, height: 24, alt: '大角开放平台' },
     outline: { level: [2, 3] },
     search: {
       provider: 'local',
