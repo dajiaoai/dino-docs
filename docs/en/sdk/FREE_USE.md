@@ -1,83 +1,30 @@
 ---
 title: Free Use
-description: Dino-GSP policy for the free use of geometry content, including courseware and PPT scenarios
+description: Learn when share links and the SDK are free to use and when permission is required
 ---
 
 # Free Use
 
-This document explains the scope, conditions, and limitations of free use for Dino-GSP geometry content.
+| How you integrate | Applicable rule |
+| --- | --- |
+| Embed a share link provided by Dino-GSP directly | Free to use |
+| Integrate the canvas through the SDK in a non-commercial product for non-commercial use, with the Dino-GSP logo or attribution visible | Free to use, with no license application required |
+| Integrate the canvas through the SDK without displaying either the Dino-GSP logo or attribution | Obtain [permission to remove branding](./COMMERCIAL_LICENSE) in advance, including for non-commercial use |
+| Integrate the SDK into a commercial product or use it for a commercial purpose | Obtain a [commercial license](./COMMERCIAL_LICENSE) |
 
-It is intended to help teachers, teaching teams, content creators, schools, training organizations, and other users determine whether their usage falls within the free scope. This document describes the current open policy and does not constitute a formal legal agreement. If your scenario involves programmatic control, private content access, branding customization, or other deeper integration capabilities, see [Commercial License](./COMMERCIAL_LICENSE).
+## Embed a share link directly
 
-## 1. Core Principle
+You can embed share links provided by Dino-GSP for free, including in paid course materials or paid articles.
 
-Free use of Dino-GSP generally falls into two categories:
+## Conditions for free SDK use
 
-- Embedding content links while retaining Dino-GSP branding, domain, and default UI is usually free to use directly
-- If your product itself is free and you want to use open capabilities or integrate through the SDK, you can contact us to apply for a Free Non-Commercial License
+You can use the SDK for free without applying for a license if you meet both conditions.
 
-Whether your courseware, lesson, article, or other content output is paid is not the only factor in determining whether the usage can be free. More importantly, the question is whether your usage remains a branded content embed or whether you have obtained the relevant authorization.
+1. **Use the SDK only in a non-commercial product and for non-commercial purposes.** Both the product and the actual use of the canvas must be non-commercial. These conditions apply even when users can access the product for free. For example, using the SDK on a free-to-access page to provide canvas features for a paid course is commercial use.
+2. **Keep the logo or attribution visible.** Keep the Dino-GSP logo or display a clear attribution such as “Canvas powered by Dino-GSP” in the embedded canvas or on its host page. Keep one of these visible to users throughout the period of use.
 
-If your usage involves programmatic control, branding customization, batch automation, enterprise-grade rights, or otherwise goes beyond the free authorization scope, it will usually require further commercial-license review.
+Visible attribution can replace the logo. If you plan to display neither the logo nor attribution in the canvas or on its host page, obtain permission from Dino-GSP in advance. This applies to non-commercial projects as well.
 
-## 2. Scenarios Usually Free to Use
+## Licensing inquiries
 
-Subject to all conditions in this document, the following scenarios are generally free to use:
-
-- A teacher embeds geometry content into PPT, courseware, handouts, or classroom presentation materials
-- A school or training organization embeds geometry content into course pages, recorded lesson pages, or teaching material pages
-- A content team displays geometry content in blogs, columns, knowledge bases, public resource pages, or paid content pages
-- A user references content links in articles, slide decks, lessons, or supporting educational content
-- Using the default Dino-GSP page, default branding, and default UI
-
-## 3. Conditions
-
-Free use is subject to all of the following conditions:
-
-- The integration embeds the link directly and does not programmatically control the embedded content
-- Dino-GSP domain, default branding, and default UI are retained
-- No batch generation, batch invocation, automated processing, or server-side task driving is involved
-
-## 4. What Free Use Does Not Include
-
-Free use does not include the following capabilities or rights:
-
-- Calling embedded capabilities through the SDK
-- Controlling the embedded page through protocol calls, scripts, message passing, or other mechanisms
-- Dynamically loading or switching shared content
-- Batch generation, batch rendering, batch task processing, or automated invocation
-- Automatic canvas operations by AI agents, scripts, or server-side tasks
-- De-branding, white-labeling, custom branding, or UI customization
-- Enterprise support, dedicated SLA, reliability commitments, reserved resources, or invocation quotas
-
-If your product itself is free and you want to use our open capabilities or integrate through the SDK, contact us to apply for a Free Non-Commercial License. After approval, the relevant capabilities may be used within the authorized scope.
-
-## 5. A Simple Rule of Thumb
-
-If you only display a content page by embedding the link in a web page, PPT, courseware, handout, lesson page, or other content page, and retain Dino-GSP's default page and branding, the usage is generally free even if that surrounding content is paid.
-
-If your usage involves productized capability integration, code-driven control, automated invocation, private content, branding customization, or enterprise support requirements, it will generally require a commercial license.
-
-## 6. Typical Examples
-
-### Examples Usually Free to Use
-
-- A teacher embeds a geometry canvas in PPT and keeps the Dino-GSP logo visible
-- A training organization directly embeds geometry content in paid course pages while retaining Dino-GSP branding
-- A content creator displays geometry content in a paid article or subscription lesson page
-- A school references a content link in teaching handouts or course material pages
-
-### Examples That Usually Require a Commercial License
-
-- A teaching system dynamically loads different geometry canvases for different lessons through the SDK
-- A question bank platform controls slide switching, file import, or REPL commands through code
-- An AI product automatically calls geometry capabilities to generate figures, verify steps, or produce explanations
-- A commercial product hides Dino-GSP branding or presents the canvas under its own brand
-
-If your product itself is free and you want to integrate through the SDK or other open capabilities, contact us first so we can evaluate whether a Free Non-Commercial License is appropriate.
-
-## 7. Notes and Contact
-
-This page describes the current free-use policy and does not constitute a formal legal agreement. Dino-GSP may update this document as the product, capability availability, and cooperation policies evolve.
-
-If you are unsure whether your scenario qualifies for free use, or if you expect to expand into deeper integration capabilities later, contact: business@dajiaoai.com
+For questions about commercial integration, branding removal, or other licensing matters, please contact us at [business@dajiaoai.com](mailto:business@dajiaoai.com). We can help determine the appropriate scope of your license based on your intended use and integration requirements. We look forward to working with you.

@@ -1,66 +1,31 @@
 ---
 title: Commercial License
-description: Dino-GSP policy for commercial licensing in open-capability and deep-integration scenarios
+description: Learn about licensing for commercial SDK use, white-labeling, and deeper integrations
 ---
 
 # Commercial License
 
-This document explains the usage boundaries of Dino-GSP in public distribution, product embedding, and commercial cooperation scenarios.
+**Obtain a commercial license before integrating the canvas through the SDK into a commercial product or using the SDK for a commercial purpose.** The requirement applies even when users can access the product for free.
 
-If you are mainly evaluating direct link embedding, PPT/courseware usage, and other free-use scenarios, see [Free Use](./FREE_USE) first.
+If your product and intended use are both non-commercial and you display the Dino-GSP logo or visible attribution, you can [use the SDK for free](./FREE_USE) without applying for a license. You can embed share links provided by Dino-GSP for free.
 
-This document focuses on scenarios that require further licensing review. For deeper integration scenarios such as programmatic control and branding customization, we generally use commercial licensing.
+**Removing branding requires prior permission.** If you plan to display neither the Dino-GSP logo nor visible attribution, obtain permission from Dino-GSP in advance, including for non-commercial use.
 
-This document describes the current open policy and does not constitute a formal legal agreement. The final scope of authorization, pricing, term, traffic quota, and service commitments are subject to the commercial contract or written authorization signed by both parties.
+## When to discuss commercial licensing
 
-## 1. Scenarios That Require a Commercial License
+| Scenario | Example |
+| --- | --- |
+| Canvas integration in a commercial product | A paid teaching platform loads a canvas for each question through the SDK, or a question bank uses scripts or messaging to switch slides, import files, or run REPL commands |
+| Automation and batch processing | An AI product or agent workflow generates figures, renders them in batches, verifies steps, or explains solutions automatically |
+| Brand or interface customization | White-labeling, removing Dino-GSP branding, or displaying your own branding |
+| Private content or enterprise service | Private content access controls, guaranteed quotas, dedicated support, or an SLA |
 
-Any of the following scenarios will generally require a commercial license:
+Describe your use case so we can confirm the licensing scope for these capabilities.
 
-- Calling embedded capabilities through the SDK
-- Programmatically controlling the embedded page through protocol calls, scripts, message passing, or any similar mechanism
-- Dynamically loading shared content, switching slides, or remotely driving canvas behavior
-- Batch generation of geometry content, batch rendering, or batch task processing
-- Calling geometry capabilities in AI products, agent workflows, automated problem solving, or automated tutoring scenarios
-- Requiring white-labeling, de-branding, custom branding, or UI customization
-- Requiring enterprise support, service guarantees, traffic quota, or other commercial rights
+## What a commercial license can cover
 
-## 2. Exception for Free Products
+Depending on the agreement, a commercial license may cover SDK and protocol access, programmatic control, private content access, white-labeling and interface customization, usage quotas, and enterprise support. Your commercial agreement or written authorization defines the scope, fees, term, quotas, and service commitments.
 
-If your product itself is free and you want to use open capabilities or integrate through the SDK, contact us to apply for a Free Non-Commercial License. Applicability, available capabilities, and authorization conditions are subject to confirmation between both parties.
+## Contact
 
-## 3. A Simple Rule of Thumb
-
-If your usage is limited to branded content embedding, you should generally refer to [Free Use](./FREE_USE).
-
-If your system needs to control the canvas through code, access deeper integration capabilities, or obtain private access, branding customization, automation, or enterprise guarantees, the usage will generally require a commercial license.
-
-## 4. Typical Examples
-
-The following scenarios usually require a commercial license:
-
-- A teaching system dynamically loads geometry canvases for different questions through the SDK
-- A question bank platform controls slide switching, file import, or REPL commands through code
-- An AI product automatically calls geometry capabilities to generate figures, verify steps, or produce explanations
-- A commercial product wants to hide Dino-GSP branding or present the canvas under its own brand
-- An enterprise customer needs private content access control, quota guarantees, and service support
-
-If one of the above products is itself free to use, you can still contact us first so we can evaluate whether the relevant open capabilities may be covered by a Free Non-Commercial License.
-
-## 5. Rights Typically Covered by a Commercial License
-
-Depending on the cooperation plan, a commercial license may cover one or more of the following rights:
-
-- SDK and programmatic control capabilities
-- Protocol-level integration capabilities
-- Private content access
-- White-labeling or de-branding
-- Brand and UI customization
-- Traffic quota and invocation limits
-- Enterprise support and commercial services
-
-## 6. Contact
-
-If you are unsure whether your scenario falls within free use, or if you want to integrate deeper capabilities, please contact us. We can provide licensing guidance based on your product form, invocation pattern, traffic scale, and service requirements.
-
-Contact: business@dajiaoai.com
+Send your product description, integration approach, expected usage, and service requirements to [business@dajiaoai.com](mailto:business@dajiaoai.com).
