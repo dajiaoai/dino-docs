@@ -44,4 +44,3 @@ answers. Wait for my approval before building the lesson.
 ## Related tools
 
 - Use the [Dino-GSP SDK](/en/sdk/) for interactive geometry in lessons.
-- Use the [Dino-GSP Skill](./) to create, edit, and export geometry through MCP.

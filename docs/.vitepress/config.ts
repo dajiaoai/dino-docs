@@ -268,7 +268,7 @@ export default defineConfig({
             {
               text: 'Agent Skill',
               items: [
-                { text: '安装大角几何 Skill', link: '/ai/skill/' },
+                { text: 'Skill 概览', link: '/ai/skill/' },
                 { text: '数学动态讲解 Skill', link: '/ai/skill/math-explainer' },
               ],
             },
@@ -442,7 +442,7 @@ export default defineConfig({
               text: 'Agent Skill',
               items: [
                 {
-                  text: 'Install the Dino-GSP Skill',
+                  text: 'Skills Overview',
                   link: '/en/ai/skill/',
                 },
                 {
