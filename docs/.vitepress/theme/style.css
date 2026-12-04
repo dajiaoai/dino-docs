@@ -441,6 +441,7 @@ body:has(.home-platform) .VPHome {
   color: var(--vp-c-text-3);
 }
 
+.home-footer__legal,
 .home-footer__registrations {
   display: flex;
   flex-wrap: wrap;
@@ -512,6 +513,7 @@ html.dark .home-footer {
     gap: 10px;
   }
 
+  .home-footer__legal,
   .home-footer__registrations {
     justify-content: flex-start;
   }

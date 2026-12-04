@@ -192,6 +192,14 @@ const demoHref = computed(() =>
       </div>
       <div class="home-footer__bottom">
         <span>© {{ new Date().getFullYear() }} {{ isEnglish ? 'Dino-GSP' : '大角几何' }}</span>
+        <nav class="home-footer__legal" :aria-label="isEnglish ? 'Legal documents' : '法律文件'">
+          <a :href="isEnglish ? '/en/privacy-policy' : '/privacy-policy'">
+            {{ isEnglish ? 'Privacy Policy' : '隐私政策' }}
+          </a>
+          <a :href="isEnglish ? '/en/terms-of-service' : '/terms-of-service'">
+            {{ isEnglish ? 'Terms of Service' : '服务协议' }}
+          </a>
+        </nav>
         <span class="home-footer__registrations">
           <a href="https://beian.miit.gov.cn/" target="_blank" rel="noreferrer">浙ICP备2023047252号-4</a>
           <a
