@@ -50,7 +50,7 @@ interface AlgeoEditorCreateOptions {
     appId: string;
   };
   shareId?: string;
-  initialContent?: FileContentLatest;
+  initialContent?: FileContentInput;
   initialMode?: '2d' | '3d';
   ui?: AlgeoEditorUiConfig;
   fonts?: AlgeoFontConfig;
@@ -63,7 +63,7 @@ interface AlgeoEditorCreateOptions {
 | ----------------- | ------------------------- | ---- | ------------------------------------------------------------ |
 | `auth.appId`      | `string`                  | 非本机环境必填 | 开放平台应用 ID |
 | `shareId`         | `string`                  | 否   | 初始化时加载的分享文件 ID                                    |
-| `initialContent`  | `FileContentLatest`       | 否   | 初始文件内容，优先级高于 `shareId`                            |
+| `initialContent`  | `FileContentInput`        | 否   | 解析后的完整 `.algeo` 文件内容（JSON 对象），优先级高于 `shareId`                            |
 | `initialMode`      | `'2d' \| '3d'`         | 否   | 空白画板模式，默认 `'2d'`。从 `2.15.0` 起支持。                                   |
 | `ui`              | `AlgeoEditorUiConfig`     | 否   | 编辑器 UI 显隐配置                                           |
 | `fonts`           | `AlgeoFontConfig`         | 否   | 字体资源、字体选择器列表及默认字体。从 `2.12.0` 起支持。     |
@@ -78,12 +78,12 @@ interface AlgeoEditorCreateOptions {
 
 处理内容的整体加载与获取。
 
-- `loadContent(content: FileContentLatest): Promise<void>`: 覆盖加载当前内容。
+- `loadContent(content: FileContentInput): Promise<void>` 接收解析后的完整 `.algeo` 文件内容（JSON 对象），并覆盖当前画板。
 - `getContent(): Promise<FileContentLatest>`: 获取当前编辑器中的完整 DSL 数据。
 
 ```typescript
-await editor.document.loadContent(content);
-const content = await editor.document.getContent();
+await editor.document.loadContent(project);
+const currentContent = await editor.document.getContent();
 ```
 
 调用 `loadContent` 会替换当前工程内容，并触发编辑器内部状态同步；调用 `getContent` 会从内嵌编辑器读取最新内容，适合保存前兜底确认。

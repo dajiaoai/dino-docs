@@ -72,11 +72,9 @@ Load content by a Dino-GSP share ID.
 - **Parameter**: `id`: string (e.g. `'33TA3484'`)
 - **Returns**: `{ success: true }`
 
-### `loadFile(content: FileContentLatest): Promise<{ success: true }>`
+### `loadFile(content: FileContentInput): Promise<{ success: true }>`
 
-Load structured JSON data conforming to the FileContentLatest protocol.
-
-- **Parameter**: `content`: see [Dino-GSP Project File Protocol](/en/reference/algeo-file-protocol)
+- `content` accepts the complete JSON object parsed from an `.algeo` file. See the [Dino-GSP Project File Protocol](/en/reference/algeo-file-protocol).
 
 ### `switchSlide(index: number): Promise<{ success: true }>`
 

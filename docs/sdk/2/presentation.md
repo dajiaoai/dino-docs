@@ -72,11 +72,10 @@ const presentation: EmbeddedPresentation = await createPresentation(container, {
 - **参数**: `id`: string (如 '33TA3484')
 - **返回**: `{ success: true }`
 
-### `loadFile(content: FileContentLatest): Promise<{ success: true }>`
+### `loadFile(content: FileContentInput): Promise<{ success: true }>`
 
-加载符合 FileContentLatest 协议的结构化 JSON 数据。
 
-- **参数**: `content`: [大角工程文件数据协议](/reference/algeo-file-protocol)
+- `content` 接收解析后的完整 `.algeo` 文件内容（JSON 对象）。详见[大角工程文件数据协议](/reference/algeo-file-protocol)。
 
 ### `switchSlide(index: number): Promise<{ success: true }>`
 

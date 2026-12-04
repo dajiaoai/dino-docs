@@ -55,7 +55,7 @@ interface AlgeoEditorCreateOptions {
     appId: string;
   };
   shareId?: string;
-  initialContent?: FileContentLatest;
+  initialContent?: FileContentInput;
   initialMode?: '2d' | '3d';
   ui?: AlgeoEditorUiConfig;
   fonts?: AlgeoFontConfig;
@@ -68,7 +68,7 @@ interface AlgeoEditorCreateOptions {
 | ----------------- | ------------------------- | -------- | ------------------------------------------------------------------- |
 | `auth.appId`      | `string`                  | Required outside the local environment | Open Platform application ID |
 | `shareId`         | `string`                  | no       | Shared file ID to load during initialization                        |
-| `initialContent`  | `FileContentLatest`       | no       | Initial file content; takes precedence over `shareId`                |
+| `initialContent`  | `FileContentInput`        | no       | Complete JSON object parsed from an `.algeo` file. Takes precedence over `shareId`.                |
 | `initialMode`      | `'2d' \| '3d'`         | no       | Blank board mode; defaults to `'2d'`. Supported since `2.15.0`.                                |
 | `ui`              | `AlgeoEditorUiConfig`     | no       | Editor UI visibility configuration                                  |
 | `fonts`           | `AlgeoFontConfig`         | no       | Font resources, picker catalog, and default font. Supported since `2.12.0`. |
@@ -83,12 +83,12 @@ See [Custom Fonts](./fonts) for the type definitions, URL/base64 setup, and vali
 
 Handles overall content loading and retrieval.
 
-- `loadContent(content: FileContentLatest): Promise<void>`: Overwrite-load the current content.
+- `loadContent(content: FileContentInput): Promise<void>` accepts the complete JSON object parsed from an `.algeo` file and replaces the current board content.
 - `getContent(): Promise<FileContentLatest>`: Retrieve the complete DSL data from the current editor.
 
 ```typescript
-await editor.document.loadContent(content);
-const content = await editor.document.getContent();
+await editor.document.loadContent(project);
+const currentContent = await editor.document.getContent();
 ```
 
 `loadContent` replaces the current project content and synchronizes editor state. `getContent` reads the latest content from the embedded editor and is useful as a final check before saving.
