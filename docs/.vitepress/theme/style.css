@@ -18,9 +18,9 @@ html.dark {
   --vp-code-color: #e6edf3;
 }
 
-/* 加宽 VitePress 布局 */
+/* VitePress 从 1440px 开始计算宽屏留白，避免在 1728px 以下产生负值。 */
 :root {
-  --vp-layout-max-width: 1728px;
+  --vp-layout-max-width: min(1728px, 100vw);
 }
 
 /* Hero 按钮：初始隐藏，打字机完成后由 JS 加 hero-ready class 触发进场 */
