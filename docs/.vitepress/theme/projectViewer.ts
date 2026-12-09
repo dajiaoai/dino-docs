@@ -23,14 +23,10 @@ export function buildViewerUrl(pageUrl: string, projectUrl: string, mode: Viewer
   return url.href;
 }
 
-export function parseProject(text: string) {
-  let content;
-  try { content = JSON.parse(text.replace(/^\uFEFF/, '')); }
-  catch { throw new Error('文件不是有效的 JSON，请选择 .algeo 工程文件。'); }
-  if (!content || typeof content !== 'object' || !content.metadata
-    || !['10', '11'].includes(content.metadata.version)
-    || !Array.isArray(content.slides) || !content.slides.length || !Array.isArray(content.messages)) {
-    throw new Error('工程格式无效，请使用包含画板的 V10 / V11 .algeo 工程。');
+export function decodeProject(text: string): { content: unknown } {
+  try { return { content: JSON.parse(text.replace(/^\uFEFF/, '')) }; }
+  catch (cause) {
+    if (!(cause instanceof SyntaxError)) throw cause;
+    return { content: text };
   }
-  return content;
 }

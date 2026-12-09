@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 const source = readFileSync(new URL('../docs/.vitepress/theme/projectViewer.ts', import.meta.url), 'utf8');
 const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
-const { parseViewerMode, validateProjectUrl, buildViewerUrl, parseProject } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
+const { parseViewerMode, validateProjectUrl, buildViewerUrl, decodeProject } = await import(`data:text/javascript;base64,${Buffer.from(js).toString('base64')}`);
 
 test('viewer links round-trip signed cloud URLs and choose the initial mode', () => {
   const artifact = 'https://cdn.example.com/工程.algeo?token=a+b/c==&expires=123#file';
@@ -30,14 +30,12 @@ test('cloud loading rejects executable, relative and credential-bearing URLs', (
   assert.equal(validateProjectUrl(' https://example.com/project.algeo '), 'https://example.com/project.algeo');
 });
 
-test('local and remote imports accept V10/V11 JSON with BOM and reject non-project responses', () => {
-  for (const version of ['10', '11']) {
-    const project = { metadata: { version }, slides: [{}], messages: [] };
-    assert.deepEqual(parseProject('\uFEFF' + JSON.stringify(project)), project);
+test('local and remote imports preserve arbitrary decoded JSON values', () => {
+  for (const content of [{ data: ['内容', { enabled: true }] }, {}, [], null]) {
+    assert.deepEqual(decodeProject('\uFEFF' + JSON.stringify(content)), { content });
   }
-  for (const text of ['<html>Access denied</html>', 'null', '{}', '[]', '{"metadata":{"version":"11"},"slides":[],"messages":[]}']) {
-    assert.throws(() => parseProject(text));
-  }
+  const text = '<html>Access denied</html>';
+  assert.deepEqual(decodeProject(text), { content: text });
 });
 
 test('legacy viewer links normalize to the clean URL and retain query parameters', () => {

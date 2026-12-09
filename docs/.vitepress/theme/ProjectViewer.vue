@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import type { EmbeddedEditor, EmbeddedPresentation, FileContentLatest } from '@dajiaoai/algeo-sdk';
-import { buildViewerUrl, parseProject, parseViewerMode, validateProjectUrl, type ViewerMode } from './projectViewer';
+import type { EmbeddedEditor, EmbeddedPresentation } from '@dajiaoai/algeo-sdk';
+import { buildViewerUrl, decodeProject, parseViewerMode, validateProjectUrl, type ViewerMode } from './projectViewer';
 
 const host = ref<HTMLDivElement>();
 const mode = ref<ViewerMode>('presentation');
@@ -13,7 +13,7 @@ const ready = ref(false);
 const error = ref('');
 const notice = ref('');
 const slideCount = ref(0);
-let content: FileContentLatest | undefined;
+let project: { content: unknown } | undefined;
 let instance: EmbeddedEditor | EmbeddedPresentation | undefined;
 let disposed = false;
 let controller: AbortController | undefined;
@@ -23,10 +23,12 @@ function syncUrl() {
   notice.value = '';
 }
 async function snapshot() {
-  if (instance && 'document' in instance) content = await instance.document.getContent();
+  if (ready.value && instance && 'document' in instance) {
+    project = { content: await instance.document.getContent() };
+  }
 }
 async function mountBoard(nextMode: ViewerMode) {
-  if (!host.value || !content) return;
+  if (!host.value || !project) return;
   ready.value = false;
   const sdk = await import('@dajiaoai/algeo-sdk');
   if (disposed) return;
@@ -35,28 +37,42 @@ async function mountBoard(nextMode: ViewerMode) {
   if (disposed) return;
   // Reuse the public application configured for the open-platform demos.
   const auth = { appId: 'HLVENKRV' };
+  // The embedded app handles format migration. The SDK's load methods only know older versions.
   if (nextMode === 'editor') {
-    const editor = new sdk.EmbeddedEditor(host.value);
+    class ViewerEditor extends sdk.EmbeddedEditor {
+      loadProject(payload: { content: unknown }) {
+        return this.post('loadContent', payload);
+      }
+    }
+    const editor = new ViewerEditor(host.value);
     instance = editor;
     await editor.initialize({
-      auth, initialContent: content,
+      auth,
       ui: { navbar: false, helpEntry: false, aiChatPanel: false },
     });
+    if (disposed) return;
+    await editor.loadProject(project);
+    slideCount.value = (await editor.document.getContent()).slides.length;
     editor.on('contentChange', event => {
       if (!event.content) return;
-      content = event.content;
+      project = { content: event.content };
       slideCount.value = event.content.slides.length;
     });
   } else {
-    const presentation = new sdk.EmbeddedPresentation(host.value);
+    class ViewerPresentation extends sdk.EmbeddedPresentation {
+      loadProject(payload: { content: unknown }) {
+        return this.post('loadContent', payload);
+      }
+    }
+    const presentation = new ViewerPresentation(host.value);
     instance = presentation;
     await presentation.initialize({ auth });
-    if (disposed) { await presentation.destroy(); instance = undefined; return; }
-    await presentation.loadFile(content);
+    if (disposed) return;
+    await presentation.loadProject(project);
+    slideCount.value = (await presentation.getSlideCount()).count;
   }
   if (disposed) { await instance.destroy(); instance = undefined; return; }
   mode.value = nextMode;
-  slideCount.value = content.slides.length;
   ready.value = true;
 }
 async function run(action: () => Promise<void>) {
@@ -73,18 +89,18 @@ async function openRemote() {
     const url = validateProjectUrl(inputUrl.value);
     controller = new AbortController();
     const timeout = window.setTimeout(() => controller?.abort(), 60_000);
-    let parsed: FileContentLatest;
+    let payload: { content: unknown };
     try {
       const response = await fetch(url, { signal: controller.signal, credentials: 'omit' });
       if (!response.ok) throw new Error(`获取工程失败（HTTP ${response.status}）。`);
-      parsed = parseProject(await response.text());
+      payload = decodeProject(await response.text());
     } catch (cause) {
       if (cause instanceof TypeError) throw new Error('无法获取工程，请检查地址及文件服务的 CORS 配置，或下载后本地导入。');
       if (controller.signal.aborted) throw new Error('获取工程超时，请重试或下载后本地导入。');
       throw cause;
     } finally { window.clearTimeout(timeout); controller = undefined; }
     if (disposed) return;
-    content = parsed;
+    project = payload;
     sourceUrl.value = url;
     inputUrl.value = url;
     try { filename.value = decodeURIComponent(new URL(url).pathname.split('/').pop() || '云端工程.algeo'); }
@@ -99,9 +115,9 @@ async function importFile(event: Event) {
   input.value = '';
   if (!file) return;
   await run(async () => {
-    const parsed = parseProject(await file.text());
+    const payload = decodeProject(await file.text());
     if (disposed) return;
-    content = parsed;
+    project = payload;
     filename.value = file.name;
     sourceUrl.value = '';
     inputUrl.value = '';
@@ -121,8 +137,8 @@ async function switchMode(nextMode: ViewerMode) {
 async function download() {
   await run(async () => {
     await snapshot();
-    if (!content) return;
-    const url = URL.createObjectURL(new Blob([JSON.stringify(content)], { type: 'application/json' }));
+    if (!project) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(project.content)], { type: 'application/json' }));
     const anchor = document.createElement('a');
     anchor.href = url;
     anchor.download = filename.value.replace(/(?:\.algeo)?$/i, '.algeo');
@@ -186,7 +202,7 @@ onBeforeUnmount(() => {
     <section class="board" aria-label="几何画板" :aria-busy="busy">
       <div class="board-bar"><span><i :class="{ ready }" />{{ ready ? '画板已就绪' : busy ? '正在打开工程' : '等待打开工程' }}</span><span>{{ mode === 'editor' ? '编辑模式' : '演示模式' }}</span></div>
       <div ref="host" class="board-host" />
-      <div v-if="!ready" class="board-placeholder" role="status"><div class="geometry" aria-hidden="true">△<span>○</span></div><h2>{{ busy ? '正在准备你的画板…' : error && filename ? '画板未能打开' : '让几何跃然眼前' }}</h2><p>{{ error && filename ? '请检查网络连接后重新加载画板。' : '粘贴云端工程地址，或导入本地 .algeo / .json 工程' }}</p><span class="placeholder-tag">2D / 3D · 多画板 · 动态交互</span></div>
+      <div v-if="!ready" class="board-placeholder" role="status"><div class="geometry" aria-hidden="true">△<span>○</span></div><h2>{{ busy ? '正在准备你的画板…' : error && filename ? '画板未能打开' : '让几何跃然眼前' }}</h2><p>{{ error && filename ? '请查看错误详情，或打开其他工程。' : '粘贴云端工程地址，或导入本地 .algeo / .json 工程' }}</p><span class="placeholder-tag">2D / 3D · 多画板 · 动态交互</span></div>
     </section>
   </main>
 </template>
