@@ -1,19 +1,23 @@
 ---
 title: SDK 2.x Editor Mode
-description: Editor-mode entry points, API modules, events, and integration guidance
+description: Look up editor methods and event contracts by module
+outline: 2
 ---
 
 # Editor Mode
 
-Editor mode provides the host application with a full geometry creation environment, with support for UI customization, slide management, undo/redo, and structured export.
+Find a method by module. Select its name to jump to its inputs, return value, and behavior on this page.
 
-## Characteristics
+## Create an Editor
 
-- **Full-featured**: Built-in complete dynamic geometry engine and toolbar.
-- **Customizable UI**: Hide specific panels to match your application layout.
-- **Strict authorization**: Provide a valid `appId` during initialization.
+| Method | Purpose |
+| --- | --- |
+| [`createEditor()`](#create-editor) | Embed an editor and configure authorization, initial content, and UI |
 
-## Creating an Instance
+### Creating an Instance {#create-editor}
+
+- **Input** · `container: HTMLElement` and optional [`options: AlgeoEditorCreateOptions`](#create-options)
+- **Returns** · `Promise<EmbeddedEditor>`, which resolves once the editor has initialized
 
 ```typescript
 import { createEditor, EmbeddedEditor } from '@dajiaoai/algeo-sdk';
@@ -28,7 +32,7 @@ const editor: EmbeddedEditor = await createEditor(container, {
 
 See [SDK Authorization](./auth) for application registration and local testing.
 
-### UI Configuration
+#### UI Configuration {#editor-ui}
 
 Use `ui` to control visibility of editor panels.
 
@@ -43,11 +47,7 @@ Use `ui` to control visibility of editor panels.
 | `ui.helpEntry`    | `boolean` | `true`  | Whether to show the help entry in editor mode. Supported since `2.7.0`.      |
 | `ui.aiChatPanel`  | `boolean` | `false`  | Whether to show the AI Chat panel. Supported since `2.8.0`.                  |
 
-## API Module Reference
-
-The SDK organizes the editor API into modules:
-
-### Create Options (`AlgeoEditorCreateOptions`)
+### Create Options (`AlgeoEditorCreateOptions`) {#create-options}
 
 ```typescript
 interface AlgeoEditorCreateOptions {
@@ -79,226 +79,415 @@ Initialization priority: `initialContent` > `shareId` > a blank board in the spe
 
 See [Custom Fonts](./fonts) for the type definitions, URL/base64 setup, and validation rules.
 
-### 1. Document API (`editor.document`)
+## Document `editor.document`
 
-Load, read, and export the entire project.
+| Method | Purpose |
+| --- | --- |
+| [`loadContent()`](#document-load-content) | Load a complete project |
+| [`getContent()`](#document-get-content) | Read the current project |
 
-- `loadContent(content: FileContentInput): Promise<void>` accepts the complete JSON object parsed from an `.algeo` file and replaces the current board content.
-- `getContent(): Promise<FileContentLatest>`: Retrieve the complete DSL data from the current editor.
+### `loadContent()` {#document-load-content}
+
+- **Input** · `content: FileContentInput`
+- **Returns** · `Promise<void>`
+
+`content` is the complete JSON object parsed from an `.algeo` file. Loading it synchronizes editor state.
+
+### `getContent()` {#document-get-content}
+
+- **Input** · No arguments
+- **Returns** · `Promise<FileContentLatest>`
+
+Returns the editor’s current project data for the host to save.
+
+### Example {#document-example}
 
 ```typescript
 await editor.document.loadContent(project);
 const currentContent = await editor.document.getContent();
 ```
 
-`loadContent` replaces the current project content and synchronizes editor state. `getContent` reads the latest content from the embedded editor and is useful as a final check before saving.
+## Slides `editor.slides`
 
-#### Export Offline HTML {#offline-html}
+| Method | Purpose | Since SDK |
+| --- | --- | --- |
+| [`getCount()`](#slides-get-count) | Get the slide count | |
+| [`getCurrentIndex()`](#slides-get-current-index) | Get the current slide index | |
+| [`getInfo()`](#slides-get-info) | Read the index and mode of a slide | `2.15.0` |
+| [`getViewCamera3d()`](#slides-get-view-camera3d) | Read camera parameters for a 3D slide | `2.15.0` |
+| [`setViewCamera3d()`](#slides-set-view-camera3d) | Update or disable a fixed 3D view | `2.15.0` |
+| [`getViewBounds()`](#slides-get-view-bounds) | Read finite canvas bounds in world coordinates | `2.14.0` |
+| [`setViewBounds()`](#slides-set-view-bounds) | Set finite canvas bounds in world coordinates | `2.14.0` |
+| [`switchTo()`](#slides-switch-to) | Switch to another slide | |
+| [`add()`](#slides-add) | Append a new slide | |
+| [`addAt()`](#slides-add-at) | Insert a slide at a specified position | |
+| [`remove()`](#slides-remove) | Delete a slide | |
+| [`duplicate()`](#slides-duplicate) | Duplicate a slide, optionally at a specified position | |
+| [`reorder()`](#slides-reorder) | Move a slide to a different position | |
+| [`exportImage()`](#slides-export-image) | Export slides as PNG, JPG, or SVG | |
+| [`exportLatex()`](#slides-export-latex) | Export slides as LaTeX/TikZ | |
 
-`editor.document.exportOfflineHtml(options?)` packages every slide in the current project into a single HTML file that opens in a browser offline. The file embeds images that can be retrieved and omits AI conversations. **Available since SDK `2.18.0`.**
+Slide indices are zero-based. The export parameter `slideIndices` uses one-based page numbers.
 
-- `fileName` sets the file name. Leave it blank to use the default.
-- `ui.logo`, `ui.pencilToolbar`, and `ui.zoomControl` control the brand logo, annotation toolbar, and zoom and fullscreen controls. Each is visible by default and can be hidden with `false`.
-- Use the returned `blob` and `fileName` to save the file.
+### `getCount()` {#slides-get-count}
 
-### 2. Slides API (`editor.slides`)
+- **Input** · No arguments
+- **Returns** · `number`
 
-Manage multi-slide documents.
+### `getCurrentIndex()` {#slides-get-current-index}
 
-- `getCount(): number`: Get the total slide count.
-- `getCurrentIndex(): number`: Get the current slide index, starting from 0.
-- `getInfo(index?: number): Promise<SlideInfo>`: Query information about a specified slide using a zero-based index. Available since SDK `2.15.0`.
-- `getViewCamera3d(index?: number): Promise<Partial<ViewCamera3d> | null>`: Read the enabled fixed 3D view first; if disabled or absent, return the slide camera's existing parameters. Returns `null` for 2D slides. Available since SDK `2.15.0`.
-- `setViewCamera3d(options: SetViewCamera3dOptions): Promise<void>`: Partially update a fixed 3D view and its enabled state. Setting `enabled: false` retains the configuration for re-enabling, but view reads and `contain` / `size` exports fall back to the target slide's `camera3d`; the read result omits `width`, `height`, and `crop`. Available since SDK `2.15.0`.
-- `getViewBounds(index?: number): Promise<ExportViewBound | null>`: Get the finite canvas export viewport for a specified slide; omitting `index` reads the current slide. Returns `null` for an infinite canvas. Available since SDK `2.14.0`.
-- `setViewBounds(options: SetViewBoundsOptions): Promise<void>`: Set finite canvas bounds for a specified slide; omitting `options.index` uses the current slide. Available since SDK `2.14.0`.
-- `switchTo(index: number): Promise<void>`: Switch to the specified slide using a zero-based index.
-- `add(): Promise<SlideIndexResult>`: Add a new slide at the end.
-- `addAt(index: number): Promise<SlideIndexResult>`: Insert a new slide at the specified position.
-- `remove(index: number): Promise<void>`: Delete the specified slide.
-- `duplicate(index: number, targetIndex?: number): Promise<SlideIndexResult>`: Duplicate the specified slide, optionally inserting it at a target position.
-- `reorder(fromIndex: number, toIndex: number): Promise<void>`: Reorder slides.
-- `exportImage(options: ExportImageOptions): Promise<ExportedSlideImage[]>`: Export slides as images.
-- `exportLatex(options?: ExportLatexOptions): Promise<ExportedLatex[]>`: Export LaTeX/TikZ source.
+- **Input** · No arguments
+- **Returns** · `number`
+
+The index is zero-based.
+
+### `getInfo()` {#slides-get-info}
+
+- **Input** · `index?: number`
+- **Returns** · `Promise<SlideInfo>`
+
+Omit `index` to read the current slide. The result is `{ index, exportIndex, cameraMode }`, where `exportIndex = index + 1` and `cameraMode` is `'2d'` or `'3d'`. Available since SDK **2.15.0**.
+
+### `getViewCamera3d()` {#slides-get-view-camera3d}
+
+- **Input** · `index?: number`
+- **Returns** · `Promise<Partial<ViewCamera3d> | null>`
+
+Omit `index` to read the current slide. The method returns the enabled fixed view when available. Otherwise, it returns the camera parameters with `width`, `height`, and `crop` omitted. A 2D slide returns `null`. Available since SDK **2.15.0**. [Parameters and example](./export-image#read-a-fixed-view-before-exporting)
+
+### `setViewCamera3d()` {#slides-set-view-camera3d}
+
+- **Input** · `options: SetViewCamera3dOptions`
+- **Returns** · `Promise<void>`
+
+`options.index` selects a slide and defaults to the current slide. `viewCamera3d` supports partial updates, with a default size of 1920 × 1080. Setting `enabled: false` retains the saved parameters and uses the current camera for view reads and `size` or `contain` exports. Available since SDK **2.15.0**. [Parameters and example](./export-image#read-a-fixed-view-before-exporting)
+
+### `getViewBounds()` {#slides-get-view-bounds}
+
+- **Input** · `index?: number`
+- **Returns** · `Promise<ExportViewBound | null>`
+
+Omit `index` to read the current slide. The result is `{ left, top, right, bottom, scale? }` and can be used as `viewBound` in `exportImage`. An infinite canvas returns `null`. Available since SDK **2.14.0**.
+
+### `setViewBounds()` {#slides-set-view-bounds}
+
+- **Input** · `options: SetViewBoundsOptions`
+- **Returns** · `Promise<void>`
+
+Pass `{ left, top, right, bottom, index? }`. Omitting `index` updates the current slide. Available since SDK **2.14.0**.
+
+### `switchTo()` {#slides-switch-to}
+
+- **Input** · `index: number`
+- **Returns** · `Promise<void>`
+
+### `add()` {#slides-add}
+
+- **Input** · No arguments
+- **Returns** · `Promise<SlideIndexResult>`
+
+Returns `{ index }`, the new slide’s index.
+
+### `addAt()` {#slides-add-at}
+
+- **Input** · `index: number`
+- **Returns** · `Promise<SlideIndexResult>`
+
+Returns `{ index }`, the slide’s index after insertion.
+
+### `remove()` {#slides-remove}
+
+- **Input** · `index: number`
+- **Returns** · `Promise<void>`
+
+### `duplicate()` {#slides-duplicate}
+
+- **Input** · `index: number, targetIndex?: number`
+- **Returns** · `Promise<SlideIndexResult>`
+
+`index` identifies the source slide. `targetIndex` specifies the insertion position. Returns `{ index }`, the copy’s index.
+
+### `reorder()` {#slides-reorder}
+
+- **Input** · `fromIndex: number, toIndex: number`
+- **Returns** · `Promise<void>`
+
+The indices identify the original and destination positions.
+
+### `exportImage()` {#slides-export-image}
+
+- **Input** · `options: ExportImageOptions`
+- **Returns** · `Promise<ExportedSlideImage[]>`
+
+Supports `size`, `view`, and `contain` modes. `slideIndices` uses one-based page numbers. Each result includes `index`, `blob`, `format`, `width`, and `height`. [Input and output fields](./export-image#calling-the-api)
+
+### `exportLatex()` {#slides-export-latex}
+
+- **Input** · `options?: ExportLatexOptions`
+- **Returns** · `Promise<ExportedLatex[]>`
+
+`slideIndices` uses one-based page numbers. `standalone` defaults to `true`. Each result includes source code, image assets, and a downloadable file. Slides without images return TeX. Slides with images return ZIP. [Input and output fields](./export-image#export-latex-tikz)
+
+### Example {#slides-example}
 
 ```typescript
-const total = editor.slides.getCount();
-const current = editor.slides.getCurrentIndex();
-
-await editor.slides.switchTo(1);
-const added = await editor.slides.add();
-const inserted = await editor.slides.addAt(0);
-const duplicated = await editor.slides.duplicate(current, current + 1);
-
-await editor.slides.reorder(0, 2);
-await editor.slides.remove(1);
+const { index } = await editor.slides.add();
+await editor.slides.switchTo(index);
+const info = await editor.slides.getInfo(index);
+const images = await editor.slides.exportImage({
+  mode: "size",
+  format: "png",
+  width: 1280,
+  height: 720,
+  slideIndices: [info.exportIndex],
+});
 ```
 
-```typescript
-interface SlideIndexResult {
-  index: number;
-}
-```
+## History `editor.history`
 
-`switchTo`, `remove`, `duplicate`, and `reorder` use **0-based** indices.
-The export APIs use **1-based** `slideIndices` to match page-number semantics.
+| Method | Purpose |
+| --- | --- |
+| [`getCount()`](#history-get-count) | Get the history entry count |
+| [`getCurrentIndex()`](#history-get-current-index) | Get the current history position |
+| [`canUndo()`](#history-can-undo) | Check whether undo is available |
+| [`canRedo()`](#history-can-redo) | Check whether redo is available |
+| [`undo()`](#history-undo) | Undo the last operation |
+| [`redo()`](#history-redo) | Redo the next operation |
+| [`jumpTo()`](#history-jump-to) | Jump to a history entry |
+| [`clear()`](#history-clear) | Clear the history |
 
-For a detailed comparison of all three image sizing modes, their parameters, and
-LaTeX export, see [Export Images in Editor Mode](./export-image).
+### `getCount()` {#history-get-count}
 
-### 3. History API (`editor.history`)
+- **Input** · No arguments
+- **Returns** · `number`
 
-Control undo and redo.
+### `getCurrentIndex()` {#history-get-current-index}
 
-- `getCount(): number`: Get the history entry count.
-- `getCurrentIndex(): number`: Get the current history cursor.
-- `undo(): Promise<void>`: Undo.
-- `redo(): Promise<void>`: Redo.
-- `jumpTo(index: number): Promise<void>`: Jump to a specific history entry.
-- `canUndo() / canRedo(): boolean`: Check whether the respective operation is currently available.
-- `clear(): Promise<void>`: Clear history.
+- **Input** · No arguments
+- **Returns** · `number`
+
+### `canUndo()` {#history-can-undo}
+
+- **Input** · No arguments
+- **Returns** · `boolean`
+
+### `canRedo()` {#history-can-redo}
+
+- **Input** · No arguments
+- **Returns** · `boolean`
+
+### `undo()` {#history-undo}
+
+- **Input** · No arguments
+- **Returns** · `Promise<void>`
+
+### `redo()` {#history-redo}
+
+- **Input** · No arguments
+- **Returns** · `Promise<void>`
+
+### `jumpTo()` {#history-jump-to}
+
+- **Input** · `index: number`
+- **Returns** · `Promise<void>`
+
+### `clear()` {#history-clear}
+
+- **Input** · No arguments
+- **Returns** · `Promise<void>`
+
+### Example {#history-example}
 
 ```typescript
 if (editor.history.canUndo()) {
   await editor.history.undo();
 }
-
-if (editor.history.canRedo()) {
-  await editor.history.redo();
-}
-
-await editor.history.jumpTo(0);
-await editor.history.clear();
 ```
 
-### 4. Mode API (`editor.mode`)
+## Mode `editor.mode`
 
-Dynamically adjust the UI and master template style.
+| Method | Purpose | Since SDK |
+| --- | --- | --- |
+| [`getUiConfig()`](#mode-get-ui-config) | Read the SDK’s cached UI configuration | |
+| [`setUiConfig()`](#mode-set-ui-config) | Change editor panel visibility | |
+| [`setMasterTemplate()`](#mode-set-master-template) | Set and pin a project master template | `2.9.0` |
 
-- `getUiConfig(): AlgeoEditorUiConfig`: Get the SDK-side cached UI configuration.
-- `setUiConfig(config: Partial<AlgeoEditorUiConfig>): Promise<void>`: Dynamically toggle UI element visibility at runtime.
-- `setMasterTemplate(template: string): Promise<SetMasterTemplateResult>`: Set and persist the project's master template style. Supported since `2.9.0`. For usage, see [Setting a Master Template through the API](./master-templates#setting-a-master-template-through-the-api).
+### `getUiConfig()` {#mode-get-ui-config}
+
+- **Input** · No arguments
+- **Returns** · `AlgeoEditorUiConfig`
+
+[UI fields and defaults](#editor-ui)
+
+### `setUiConfig()` {#mode-set-ui-config}
+
+- **Input** · `config: Partial<AlgeoEditorUiConfig>`
+- **Returns** · `Promise<void>`
+
+Pass the fields to update. [UI fields and defaults](#editor-ui)
+
+### `setMasterTemplate()` {#mode-set-master-template}
+
+- **Input** · `template: string`
+- **Returns** · `Promise<SetMasterTemplateResult>`
+
+Pass a master template JSON string. Success returns `{ success: true }`. Available since SDK **2.9.0**. [Template format and examples](./master-templates#setting-a-master-template-through-the-api)
+
+### Example {#mode-example}
 
 ```typescript
-const ui = editor.mode.getUiConfig();
-
 await editor.mode.setUiConfig({
   slidePanel: false,
   aiChatPanel: true,
 });
-
-await editor.mode.setMasterTemplate(masterTemplateContent);
 ```
-You can download master template data that can be passed directly to `setMasterTemplate` from the [Dino-GSP master template page](https://dajiaoai.com/master-templates).
 
-### 5. AI API (`editor.ai`)
+## AI `editor.ai`
 
-> Supported since **2.8.0**. See [AI Chat in Editor](./ai-chat) for the full integration flow.
+| Method | Purpose | Since SDK |
+| --- | --- | --- |
+| [`setDraft()`](#ai-set-draft) | Set an AI chat draft | `2.9.0` |
+| [`clearDraft()`](#ai-clear-draft) | Clear the AI chat draft | `2.9.0` |
+| [`consumeStream()`](#ai-consume-stream) | Forward an AI response stream to the editor | `2.8.0` |
+| [`pushStreamEvent()`](#ai-push-stream-event) | Push an individual AI streaming event | |
 
-The AI API lets the host page pass the Dino-GSP backend stream, returned through the host backend, back to the embedded editor. It is usually used together with the `aiRequest` event.
+### `setDraft()` {#ai-set-draft}
 
-- `setDraft(draft: AiDraftPayloadV1): Promise<void>`: Set the AI Chat draft with `text`, `images`, `openPanel`, and `focus`. Supported since `2.9.0`.
-- `clearDraft(): Promise<void>`: Clear the AI Chat draft text and images. Supported since `2.9.0`.
-- `consumeStream(input: { stream: ReadableStream<Uint8Array>; signal?: AbortSignal }): Promise<void>`: Consume the streaming response returned by the Dino-GSP backend.
-- `pushStreamEvent(event: AiStreamEventV1): void`: Low-level event push API, mainly for SDK internals or integration debugging with the Dino-GSP backend. Normal integrations should prefer `consumeStream`.
+- **Input** · `draft: AiDraftPayloadV1`
+- **Returns** · `Promise<void>`
+
+Fields are `text?: string`, `images?: string[]`, `openPanel?: boolean`, and `focus?: boolean`. Available since SDK **2.9.0**. [Integration example](./ai-chat)
+
+### `clearDraft()` {#ai-clear-draft}
+
+- **Input** · No arguments
+- **Returns** · `Promise<void>`
+
+Clears draft text and images. Available since SDK **2.9.0**.
+
+### `consumeStream()` {#ai-consume-stream}
+
+- **Input** · `input: { stream: ReadableStream<Uint8Array>; signal?: AbortSignal }`
+- **Returns** · `Promise<void>`
+
+`stream` is the response stream received by the host. Pass the `signal` from the `aiRequest` event to cancel reading. Available since SDK **2.8.0**. [Streaming contract](./ai-chat)
+
+### `pushStreamEvent()` {#ai-push-stream-event}
+
+- **Input** · `event: AiStreamEventV1`
+- **Returns** · `void`
+
+Use [`consumeStream()`](#ai-consume-stream) for standard integrations. [Event contract](./ai-chat)
+
+### Example {#ai-example}
 
 ```typescript
 await editor.ai.setDraft({
-  text: 'Create a geometry problem based on this figure',
-  images: ['https://example.com/figure.png'],
+  text: "Create a diagram for an isosceles triangle.",
   openPanel: true,
   focus: true,
 });
-
-await editor.ai.clearDraft();
-
-editor.on('aiRequest', async ({ payload, signal }) => {
-  const response = await fetch('/api/ai/chat', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-    signal,
-  });
-
-  await editor.ai.consumeStream({
-    stream: response.body!,
-    signal,
-  });
-});
 ```
 
-### 6. Image Library Protocol (`resourceLibrary`)
+## Instance and lifecycle `editor`
 
-> Supported since **2.11.0**. See [Insert Images from a Material Library](./image-material-library) for the full integration flow.
+| Method | Purpose | Since SDK |
+| --- | --- | --- |
+| [`resize()`](#instance-resize) | Measure the container and redraw the board | `2.10.0` |
+| [`destroy()`](#instance-destroy) | Destroy the editor and release its resources | |
+| [`repl()`](#instance-repl) | Run a REPL command | `2.15.0` |
 
-`resourceLibrary` is a Provider passed when creating the editor. When the user opens the image library, searches, or changes pages, the SDK calls the host's `query` implementation. The embedded editor then displays the returned images and inserts the selected image into the slide.
+### `resize()` {#instance-resize}
 
-```typescript
-interface ResourceLibraryProvider {
-  query(
-    params: ResourceLibraryQuery,
-    context: { signal: AbortSignal },
-  ): Promise<ResourceLibraryResult>;
-}
-```
+- **Input** · No arguments
+- **Returns** · `void`
 
-- `params.page` starts at `1`, and `params.pageSize` has a maximum value of `100`.
-- `params.keyword` and `params.mediaTypes` are optional search filters.
-- `context.signal` cancels requests that are no longer needed. The host should pass it to asynchronous operations such as `fetch`.
-- Each returned item must have a unique `id`, a non-empty `name`, an `image/*` media type, and an absolute HTTP(S) image URL.
-- If `resourceLibrary` is not configured, the editor does not show the image library entry.
+The SDK calls this when the container changes size. The host can call it after layout changes. Available since SDK **2.10.0**.
 
-### 7. Lifecycle API
+### `destroy()` {#instance-destroy}
 
-- `resize(): void`: Supported since `2.10.0`. Ask the embedded page to remeasure and redraw. The SDK calls it automatically when the container size changes; call it manually after other host layout changes.
-- `destroy(): Promise<void>`: Destroy the SDK instance, remove the iframe, clean up message listeners, and cancel pending requests.
+- **Input** · No arguments
+- **Returns** · `Promise<void>`
+
+Removes the iframe and message listeners and cancels pending requests.
+
+### `repl()` {#instance-repl}
+
+- **Input** · `command: string`
+- **Returns** · `Promise<ReplResult>`
+
+Returns `{ output: string }`. Changes can be undone, and completed changes are retained if execution fails. The call does not trigger `contentChange` or `slideChange`. Use `getContent()` to read back the result. Available since SDK **2.15.0**. [Command reference](../repl)
+
+### Example {#instance-example}
 
 ```typescript
 editor.resize();
+const { output } = await editor.repl('def A := Point(0,0)');
+console.log(output);
 await editor.destroy();
 ```
 
-### 8. REPL API (`editor.repl`)
+## Host callbacks
 
-> Supported since **2.15.0**.
+| Method | Purpose | Since SDK |
+| --- | --- | --- |
+| [`resourceLibrary.query()`](#providers-resource-library-query) | Query the host’s image library and pagination | `2.11.0` |
+| [`masterTemplates.listSystem()`](#providers-master-templates-list-system) | Return the available system master templates | `2.16.0` |
 
-`repl(command: string): Promise<ReplResult>` executes REPL commands and returns `{ output: string }`. Changes support undo and redo.
+### `resourceLibrary.query()` {#providers-resource-library-query}
+
+- **Input** · `params: ResourceLibraryQuery, context: { signal: AbortSignal }`
+- **Returns** · `Promise<ResourceLibraryResult>`
+
+Provide this callback when creating the editor. `page` starts at `1`, `pageSize` is capped at `100`, and `signal` cancels stale requests. Each image requires a unique `id`, a nonempty `name`, an `image/*` media type, and a full HTTP(S) URL. Available since SDK **2.11.0**. [Query fields and result shape](./image-material-library#provider-protocol)
+
+### `masterTemplates.listSystem()` {#providers-master-templates-list-system}
+
+- **Input** · No arguments
+- **Returns** · `Promise<MasterTemplateItem[]>`
+
+Each item includes `id`, `name`, and `content`, where `content` is a master template JSON string. `created_at` and `edited_at` are optional. Provide the callback and enable `ui.masterTemplatePanel` when creating the editor. Available since SDK **2.16.0**. [Fields and examples](./master-templates)
+
+### Example {#providers-example}
 
 ```typescript
-const { output } = await editor.repl('def A := Point(0,0)');
-console.log(output);
-await editor.history.undo();
+const result: ResourceLibraryResult = {
+  items: [{
+    id: "triangle",
+    name: "Triangle",
+    mediaType: "image/png",
+    url: "https://example.com/triangle.png",
+  }],
+  pageInfo: { page: 1, pageSize: 20, hasNext: false },
+};
 ```
-
-Calls do not trigger `contentChange` / `slideChange` events. Use `editor.document.getContent()` to read the latest content. Execution errors do not automatically roll back completed changes.
-
-Use `editor.repl('help')` for command help. See [REPL Capabilities](../repl) for the full command reference.
-
-### 9. Master Template List (`masterTemplates`)
-
-> Supported since **2.16.0**.
-
-Pass `masterTemplates.listSystem` when creating the editor and set `ui.masterTemplatePanel: true` to display system master templates, cover images, and previews within the canvas. Clicking **Apply** in the list or preview dialog applies the template to the current slide.
-
-See [System Master Template Panel](./master-templates) for complete integration examples, field descriptions, and error handling.
 
 ## Event Listening
 
-Use `editor.on(event, listener)` to subscribe; it returns an unsubscribe function. You can also use `editor.off(event, listener)` to unsubscribe manually.
+| Method or event | Purpose | Since SDK |
+| --- | --- | --- |
+| [`on()`](#on) | Subscribe and receive an unsubscribe function | |
+| [`off()`](#off) | Remove a registered listener | |
+| [`ready`](#ready) | The embedded page has initialized | |
+| [`contentChange`](#contentChange) | Project content has changed | |
+| [`slideChange`](#slideChange) | The current slide has changed | |
+| [`save`](#save) | The host receives a save request or success notification | |
+| [`aiRequest`](#aiRequest) | The editor asks the host to handle an AI request | `2.8.0` |
+| [`aiCancel`](#aiCancel) | The current AI request was canceled | `2.8.0` |
 
-**Supported events:**
+### `on()` {#on}
 
-| Event           | Event data                                                 | Description                                                                             |
-| --------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `ready`         | `{ type: 'ready', mode, version }`                         | iframe initialization complete                                                          |
-| `contentChange` | `{ type: 'contentChange', source: 'user', content }`       | Fires after the user edits inside the iframe; returns the full `FileContentLatest`         |
-| `slideChange`   | `{ type: 'slideChange', index }`                           | Fires after the user switches slides inside the iframe; returns the current index       |
-| `save`          | `{ type: 'save', stage: 'request' \| 'success', content }` | `stage: 'request'`: host handles persistence; `stage: 'success'`: save flow is complete |
-| `aiRequest`     | `{ type: 'aiRequest', payload, signal }`                   | Embedded editor asks the host to run one AI request. Supported since `2.8.0`.          |
-| `aiCancel`      | `{ type: 'aiCancel', runId, reason }`                      | The active AI request was canceled. Supported since `2.8.0`.                           |
+- **Input** · The event name and its listener
+- **Returns** · `() => void`. Call this function to unsubscribe.
 
----
+### `off()` {#off}
 
-### `ready` Event
+- **Input** · The event name and the original listener
+- **Returns** · `void`
+
+### `ready` Event {#ready}
+
+- **Payload** · `{ type: 'ready', mode, version: string | null }`
 
 Fires when the iframe finishes initialization. You can read the embedded page protocol version here.
 
@@ -308,22 +497,21 @@ editor.on('ready', (event) => {
 });
 ```
 
----
+### `contentChange` Event {#contentChange}
 
-### `contentChange` Event
+- **Payload** · `{ type: 'contentChange', source, content? }`. `source` identifies the origin of the change. `content` contains the `FileContentLatest`.
 
-Fires after the user makes any modification to geometry figures or the slide structure inside the iframe. Returns the full `FileContentLatest`.
+Fires when the editor content changes.
 
 ```typescript
 editor.on('contentChange', (event) => {
-  // event.source is always 'user'
   console.log('Content updated:', event.content);
 });
 ```
 
----
+### `slideChange` Event {#slideChange}
 
-### `slideChange` Event
+- **Payload** · `{ type: 'slideChange', index: number }`
 
 Fires after the user switches slides inside the iframe. Returns the current slide index (0-based).
 
@@ -333,9 +521,10 @@ editor.on('slideChange', (event) => {
 });
 ```
 
----
+### `save` Event {#save}
 
-### `save` Event
+- **Payload** · `{ type: 'save', stage: 'request' | 'success', content: FileContentLatest }`
+- **Listener return** · For `request`, return `{ status: 'success' }` or `{ status: 'error', message }`, directly or as a Promise. For `success`, the listener may return `void`.
 
 The `save` event has two stages:
 
@@ -363,11 +552,10 @@ editor.on('save', async (event) => {
 });
 ```
 
-> **Note**: The `request`-stage listener must return a Promise (or be an `async` function), otherwise the iframe will not receive the host's handling result.
+### `aiRequest` Event {#aiRequest}
 
----
-
-### `aiRequest` Event
+- **Payload** · `{ type: 'aiRequest', payload: AiRunPayloadV1, signal: AbortSignal }`
+- **Listener return** · `void | Promise<void>`. Available since SDK **2.8.0**.
 
 Fires when the user starts an AI conversation in the embedded editor. The host should send `payload` as-is to the host backend, let the host backend forward it to the Dino-GSP backend, and handle the returned stream through `editor.ai.consumeStream()`.
 
@@ -393,9 +581,9 @@ editor.on('aiRequest', async ({ payload, signal }) => {
 
 `payload` is the AI request context generated by the editor. For normal integrations, forward it as-is. See [AI Chat in Editor](./ai-chat) for the full flow.
 
----
+### `aiCancel` Event {#aiCancel}
 
-### `aiCancel` Event
+- **Payload** · `{ type: 'aiCancel', runId: string | null, reason }`. Available since SDK **2.8.0**.
 
 Fires when the user cancels, a newer request supersedes the active request, or the SDK instance is destroyed.
 

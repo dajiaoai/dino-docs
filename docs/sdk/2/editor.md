@@ -1,14 +1,21 @@
-# 编辑模式 (Editor Mode)
+---
+outline: 2
+---
 
-编辑模式为宿主应用提供了一个完整的几何创作环境，支持 UI 定制、画板管理、撤销/重做以及结构化导出。
+# 编辑模式
 
-## 场景特点
+按模块查找方法。点击方法名，在本页跳转到对应的输入、返回值和行为约定。
 
-- **功能完备**：内置完整的动态几何引擎与工具栏。
-- **UI 可定制**：可以隐藏特定面板以匹配您的应用布局。
-- **严格鉴权**：提供有效的 `appId` 完成初始化。
+## 创建编辑器
 
-## 实例创建
+| 方法 | 用途 |
+| --- | --- |
+| [`createEditor()`](#create-editor) | 创建内嵌编辑器，配置应用鉴权、初始工程和界面 |
+
+### 实例创建 {#create-editor}
+
+- **输入** · `container: HTMLElement` 和可选的 [`options: AlgeoEditorCreateOptions`](#create-options)
+- **返回** · `Promise<EmbeddedEditor>`，在编辑器初始化完成后返回实例
 
 ```typescript
 import { createEditor, EmbeddedEditor } from '@dajiaoai/algeo-sdk';
@@ -23,7 +30,7 @@ const editor: EmbeddedEditor = await createEditor(container, {
 
 应用注册和本地联调见 [SDK 鉴权说明](./auth)。
 
-### UI 配置
+#### UI 配置 {#editor-ui}
 
 编辑模式支持通过 `ui` 配置控制各个面板的显示/隐藏。
 
@@ -38,11 +45,7 @@ const editor: EmbeddedEditor = await createEditor(container, {
 | `ui.helpEntry`    | `boolean` | `true` | 是否显示编辑模式的帮助入口。从 `2.7.0` 起支持。 |
 | `ui.aiChatPanel`  | `boolean` | `false` | 是否显示 AI 对话面板。从 `2.8.0` 起支持。       |
 
-## API 模块参考
-
-SDK 将编辑器的 API 进行了模块化拆分：
-
-### 创建参数 (`AlgeoEditorCreateOptions`)
+### 创建参数 (`AlgeoEditorCreateOptions`) {#create-options}
 
 ```typescript
 interface AlgeoEditorCreateOptions {
@@ -74,228 +77,415 @@ interface AlgeoEditorCreateOptions {
 
 `fonts` 的类型定义、URL/base64 接入方式和校验规则见[自定义字体](./fonts)。
 
-### 1. 文档 API (`editor.document`)
+## 文档 `editor.document`
 
-加载、读取和导出整个工程。
+| 方法 | 用途 |
+| --- | --- |
+| [`loadContent()`](#document-load-content) | 加载完整工程，替换当前内容 |
+| [`getContent()`](#document-get-content) | 读取当前工程内容 |
 
-- `loadContent(content: FileContentInput): Promise<void>` 接收解析后的完整 `.algeo` 文件内容（JSON 对象），并覆盖当前画板。
-- `getContent(): Promise<FileContentLatest>`: 获取当前编辑器中的完整 DSL 数据。
+### `loadContent()` {#document-load-content}
+
+- **输入** · `content: FileContentInput`
+- **返回** · `Promise<void>`
+
+`content` 是从 `.algeo` 文件解析出的完整 JSON 对象。载入后同步编辑器状态。
+
+### `getContent()` {#document-get-content}
+
+- **输入** · 无参数
+- **返回** · `Promise<FileContentLatest>`
+
+返回当前编辑器中的完整工程数据，可交给宿主保存。
+
+### 示例 {#document-example}
 
 ```typescript
 await editor.document.loadContent(project);
 const currentContent = await editor.document.getContent();
 ```
 
-调用 `loadContent` 会替换当前工程内容，并触发编辑器内部状态同步；调用 `getContent` 会从内嵌编辑器读取最新内容，适合保存前兜底确认。
+## 画板 `editor.slides`
 
-#### 导出离线 HTML {#offline-html}
+| 方法 | 用途 | 起始版本 |
+| --- | --- | --- |
+| [`getCount()`](#slides-get-count) | 获取画板总数 | |
+| [`getCurrentIndex()`](#slides-get-current-index) | 获取当前画板索引 | |
+| [`getInfo()`](#slides-get-info) | 读取指定画板的索引和模式 | `2.15.0` |
+| [`getViewCamera3d()`](#slides-get-view-camera3d) | 读取 3D 画板的相机参数 | `2.15.0` |
+| [`setViewCamera3d()`](#slides-set-view-camera3d) | 更新或关闭 3D 固定视图 | `2.15.0` |
+| [`getViewBounds()`](#slides-get-view-bounds) | 读取有限画布的世界坐标边界 | `2.14.0` |
+| [`setViewBounds()`](#slides-set-view-bounds) | 设置有限画布的世界坐标边界 | `2.14.0` |
+| [`switchTo()`](#slides-switch-to) | 切换到指定画板 | |
+| [`add()`](#slides-add) | 在末尾新增画板 | |
+| [`addAt()`](#slides-add-at) | 在指定位置插入画板 | |
+| [`remove()`](#slides-remove) | 删除指定画板 | |
+| [`duplicate()`](#slides-duplicate) | 复制画板，可指定插入位置 | |
+| [`reorder()`](#slides-reorder) | 移动画板到指定位置 | |
+| [`exportImage()`](#slides-export-image) | 将画板导出为 PNG、JPG 或 SVG | |
+| [`exportLatex()`](#slides-export-latex) | 将画板导出为 LaTeX/TikZ | |
 
-`editor.document.exportOfflineHtml(options?)` 将当前工程的全部画板打包成一个 HTML 文件，可在浏览器中断网演示。文件包含可读取的图片，导出时会省略 AI 对话。 **自 SDK `2.18.0` 起支持。** 
-- `fileName` 设置文件名，留空时使用默认值。
-- `ui.logo`、`ui.pencilToolbar`、`ui.zoomControl` 分别控制品牌标识、批注工具栏、缩放与全屏。默认显示，设为 `false` 隐藏。
-- 宿主使用返回的 `blob` 和 `fileName` 保存文件。
+除导出参数 `slideIndices` 外，画板索引从 `0` 开始。
 
+### `getCount()` {#slides-get-count}
 
-### 2. 画板 API (`editor.slides`)
+- **输入** · 无参数
+- **返回** · `number`
 
-管理多页画板。
+### `getCurrentIndex()` {#slides-get-current-index}
 
-- `getCount(): number`: 获取总页数。
-- `getCurrentIndex(): number`: 获取当前画板索引，从 0 开始。
-- `getInfo(index?: number): Promise<SlideInfo>`: 查询指定画板的信息，从 0 开始。自 SDK `2.15.0` 起支持。
-- `getViewCamera3d(index?: number): Promise<Partial<ViewCamera3d> | null>`: 优先读取已启用的 3D 固定视图，未启用或无配置时返回画板相机已有参数；2D 返回 `null`。自 SDK `2.15.0` 起支持。
-- `setViewCamera3d(options: SetViewCamera3dOptions): Promise<void>`: 局部更新 3D 固定视图及启用状态。 `enabled: false` 保留配置供重新启用，但读取视图和 `contain` / `size` 导出会回退到目标画板的 `camera3d`；读取结果省略 `width`、`height`、`crop`。自 SDK `2.15.0` 起支持。
-- `getViewBounds(index?: number): Promise<ExportViewBound | null>`: 获取指定画板的有限画布导出视野；省略 `index` 时读取当前画板。无限画布返回 `null`。自 SDK `2.14.0` 起支持。
-- `setViewBounds(options: SetViewBoundsOptions): Promise<void>`: 设置指定画板的有限画布边界；省略 `options.index` 时设置当前画板。自 SDK `2.14.0` 起支持。
-- `switchTo(index: number): Promise<void>`: 切换到指定画板，索引从 0 开始。
-- `add(): Promise<SlideIndexResult>`: 在末尾添加新画板。
-- `addAt(index: number): Promise<SlideIndexResult>`: 在指定位置插入新画板。
-- `remove(index: number): Promise<void>`: 删除指定画板。
-- `duplicate(index: number, targetIndex?: number): Promise<SlideIndexResult>`: 复制指定画板，可指定插入位置。
-- `reorder(fromIndex: number, toIndex: number): Promise<void>`: 调整画板顺序。
-- `exportImage(options: ExportImageOptions): Promise<ExportedSlideImage[]>`: 导出画板图片。
-- `exportLatex(options?: ExportLatexOptions): Promise<ExportedLatex[]>`: 导出 LaTeX/TikZ 源码。
+- **输入** · 无参数
+- **返回** · `number`
+
+索引从 `0` 开始。
+
+### `getInfo()` {#slides-get-info}
+
+- **输入** · `index?: number`
+- **返回** · `Promise<SlideInfo>`
+
+省略 `index` 时读取当前画板。结果为 `{ index, exportIndex, cameraMode }`，其中 `exportIndex = index + 1`，`cameraMode` 为 `'2d'` 或 `'3d'`。自 SDK **2.15.0** 起支持。
+
+### `getViewCamera3d()` {#slides-get-view-camera3d}
+
+- **输入** · `index?: number`
+- **返回** · `Promise<Partial<ViewCamera3d> | null>`
+
+省略 `index` 时读取当前画板。优先返回已启用的固定视图，否则返回相机已有参数，省略 `width`、`height` 和 `crop`。2D 画板返回 `null`。自 SDK **2.15.0** 起支持。 [参数与示例](./export-image#读取固定视图后导出)
+
+### `setViewCamera3d()` {#slides-set-view-camera3d}
+
+- **输入** · `options: SetViewCamera3dOptions`
+- **返回** · `Promise<void>`
+
+`options.index` 指定画板，默认使用当前画板。`viewCamera3d` 可局部更新，默认尺寸为 1920 × 1080。`enabled: false` 关闭固定视图并保留参数，读取视图和 `size`、`contain` 导出使用当前相机。自 SDK **2.15.0** 起支持。 [参数与示例](./export-image#读取固定视图后导出)
+
+### `getViewBounds()` {#slides-get-view-bounds}
+
+- **输入** · `index?: number`
+- **返回** · `Promise<ExportViewBound | null>`
+
+省略 `index` 时读取当前画板。返回 `{ left, top, right, bottom, scale? }`，可作为 `exportImage` 的 `viewBound`。无限画布返回 `null`。自 SDK **2.14.0** 起支持。
+
+### `setViewBounds()` {#slides-set-view-bounds}
+
+- **输入** · `options: SetViewBoundsOptions`
+- **返回** · `Promise<void>`
+
+传入 `{ left, top, right, bottom, index? }`。省略 `index` 时更新当前画板。自 SDK **2.14.0** 起支持。
+
+### `switchTo()` {#slides-switch-to}
+
+- **输入** · `index: number`
+- **返回** · `Promise<void>`
+
+### `add()` {#slides-add}
+
+- **输入** · 无参数
+- **返回** · `Promise<SlideIndexResult>`
+
+返回 `{ index }`，为新增画板的索引。
+
+### `addAt()` {#slides-add-at}
+
+- **输入** · `index: number`
+- **返回** · `Promise<SlideIndexResult>`
+
+返回 `{ index }`，为插入后画板的索引。
+
+### `remove()` {#slides-remove}
+
+- **输入** · `index: number`
+- **返回** · `Promise<void>`
+
+### `duplicate()` {#slides-duplicate}
+
+- **输入** · `index: number, targetIndex?: number`
+- **返回** · `Promise<SlideIndexResult>`
+
+`index` 是源画板，`targetIndex` 是插入位置。返回 `{ index }`，为副本的索引。
+
+### `reorder()` {#slides-reorder}
+
+- **输入** · `fromIndex: number, toIndex: number`
+- **返回** · `Promise<void>`
+
+两个索引分别表示原位置和目标位置。
+
+### `exportImage()` {#slides-export-image}
+
+- **输入** · `options: ExportImageOptions`
+- **返回** · `Promise<ExportedSlideImage[]>`
+
+支持 `size`、`view`、`contain` 三种模式。`slideIndices` 从 `1` 开始，返回每页的 `index`、`blob`、`format`、`width` 和 `height`。 [输入与输出字段](./export-image#调用方式)
+
+### `exportLatex()` {#slides-export-latex}
+
+- **输入** · `options?: ExportLatexOptions`
+- **返回** · `Promise<ExportedLatex[]>`
+
+`slideIndices` 从 `1` 开始。`standalone` 默认为 `true`。每项包含源码、图片资源和可下载文件。无图片时返回 TeX，有图片时返回 ZIP。 [输入与输出字段](./export-image#导出-latex-tikz)
+
+### 示例 {#slides-example}
 
 ```typescript
-const total = editor.slides.getCount();
-const current = editor.slides.getCurrentIndex();
-
-await editor.slides.switchTo(1);
-const added = await editor.slides.add();
-const inserted = await editor.slides.addAt(0);
-const duplicated = await editor.slides.duplicate(current, current + 1);
-
-await editor.slides.reorder(0, 2);
-await editor.slides.remove(1);
+const { index } = await editor.slides.add();
+await editor.slides.switchTo(index);
+const info = await editor.slides.getInfo(index);
+const images = await editor.slides.exportImage({
+  mode: "size",
+  format: "png",
+  width: 1280,
+  height: 720,
+  slideIndices: [info.exportIndex],
+});
 ```
 
-```typescript
-interface SlideIndexResult {
-  index: number;
-}
-```
+## 历史 `editor.history`
 
-`switchTo`、`remove`、`duplicate`、`reorder` 中的索引均为 **0-based**。
-导出接口的 `slideIndices` 为 **1-based**，用于贴近导出场景中的页码表达。
+| 方法 | 用途 |
+| --- | --- |
+| [`getCount()`](#history-get-count) | 获取历史记录数 |
+| [`getCurrentIndex()`](#history-get-current-index) | 读取当前历史位置 |
+| [`canUndo()`](#history-can-undo) | 判断能否撤销 |
+| [`canRedo()`](#history-can-redo) | 判断能否重做 |
+| [`undo()`](#history-undo) | 撤销上一步操作 |
+| [`redo()`](#history-redo) | 重做已撤销的操作 |
+| [`jumpTo()`](#history-jump-to) | 跳转到指定历史位置 |
+| [`clear()`](#history-clear) | 清空历史记录 |
 
-图片导出的三种尺寸模式、全部参数和 LaTeX 导出方式，请参阅
-[编辑模式导出图片](./export-image)。
+### `getCount()` {#history-get-count}
 
-### 3. 历史 API (`editor.history`)
+- **输入** · 无参数
+- **返回** · `number`
 
-控制撤销与重做。
+### `getCurrentIndex()` {#history-get-current-index}
 
-- `getCount(): number`: 获取当前历史记录数量。
-- `getCurrentIndex(): number`: 获取当前历史游标位置。
-- `undo(): Promise<void>`: 撤销。
-- `redo(): Promise<void>`: 重做。
-- `jumpTo(index: number): Promise<void>`: 跳转到指定历史记录。
-- `canUndo() / canRedo(): boolean`: 判断当前是否可进行相应操作。
-- `clear(): Promise<void>`: 清空历史记录。
+- **输入** · 无参数
+- **返回** · `number`
+
+### `canUndo()` {#history-can-undo}
+
+- **输入** · 无参数
+- **返回** · `boolean`
+
+### `canRedo()` {#history-can-redo}
+
+- **输入** · 无参数
+- **返回** · `boolean`
+
+### `undo()` {#history-undo}
+
+- **输入** · 无参数
+- **返回** · `Promise<void>`
+
+### `redo()` {#history-redo}
+
+- **输入** · 无参数
+- **返回** · `Promise<void>`
+
+### `jumpTo()` {#history-jump-to}
+
+- **输入** · `index: number`
+- **返回** · `Promise<void>`
+
+### `clear()` {#history-clear}
+
+- **输入** · 无参数
+- **返回** · `Promise<void>`
+
+### 示例 {#history-example}
 
 ```typescript
 if (editor.history.canUndo()) {
   await editor.history.undo();
 }
-
-if (editor.history.canRedo()) {
-  await editor.history.redo();
-}
-
-await editor.history.jumpTo(0);
-await editor.history.clear();
 ```
 
-### 4. 模式 API (`editor.mode`)
+## 模式 `editor.mode`
 
-动态调整 UI 与母版风格。
+| 方法 | 用途 | 起始版本 |
+| --- | --- | --- |
+| [`getUiConfig()`](#mode-get-ui-config) | 读取 SDK 缓存的 UI 配置 | |
+| [`setUiConfig()`](#mode-set-ui-config) | 更新编辑器界面显隐 | |
+| [`setMasterTemplate()`](#mode-set-master-template) | 设置并固定工程母版 | `2.9.0` |
 
-- `getUiConfig(): AlgeoEditorUiConfig`: 获取 SDK 当前缓存的 UI 配置。
-- `setUiConfig(config: Partial<AlgeoEditorUiConfig>): Promise<void>`: 运行时动态切换 UI 元件的显隐。
-- `setMasterTemplate(template: string): Promise<SetMasterTemplateResult>`: 设置并固定工程母版风格。从 `2.9.0` 起支持。 使用方式详见[通过 API 设置母版](./master-templates#通过-api-设置母版)。
+### `getUiConfig()` {#mode-get-ui-config}
+
+- **输入** · 无参数
+- **返回** · `AlgeoEditorUiConfig`
+
+[UI 字段与默认值](#editor-ui)
+
+### `setUiConfig()` {#mode-set-ui-config}
+
+- **输入** · `config: Partial<AlgeoEditorUiConfig>`
+- **返回** · `Promise<void>`
+
+传入需要调整的字段。 [UI 字段与默认值](#editor-ui)
+
+### `setMasterTemplate()` {#mode-set-master-template}
+
+- **输入** · `template: string`
+- **返回** · `Promise<SetMasterTemplateResult>`
+
+传入母版 JSON 字符串，成功返回 `{ success: true }`。自 SDK **2.9.0** 起支持。 [母版格式与示例](./master-templates#通过-api-设置母版)
+
+### 示例 {#mode-example}
 
 ```typescript
-const ui = editor.mode.getUiConfig();
-
 await editor.mode.setUiConfig({
   slidePanel: false,
   aiChatPanel: true,
 });
-
-await editor.mode.setMasterTemplate(masterTemplateContent);
 ```
 
+## AI `editor.ai`
 
-您可以在[大角母版页](https://dajiaoai.com/master-templates)下载可直接传入 `setMasterTemplate` 的母版数据。
+| 方法 | 用途 | 起始版本 |
+| --- | --- | --- |
+| [`setDraft()`](#ai-set-draft) | 设置 AI 对话草稿 | `2.9.0` |
+| [`clearDraft()`](#ai-clear-draft) | 清空 AI 对话草稿 | `2.9.0` |
+| [`consumeStream()`](#ai-consume-stream) | 向编辑器传入 AI 响应流 | `2.8.0` |
+| [`pushStreamEvent()`](#ai-push-stream-event) | 向编辑器推送单个 AI 流事件 | |
 
-### 5. AI API (`editor.ai`)
+### `setDraft()` {#ai-set-draft}
 
-> 从 **2.8.0** 起支持。完整接入流程见 [编辑器 AI 对话](./ai-chat)。
+- **输入** · `draft: AiDraftPayloadV1`
+- **返回** · `Promise<void>`
 
-AI API 用于宿主页面把大角几何后端经由宿主后端返回的流式结果交给内嵌编辑器。它通常配合 `aiRequest` 事件使用。
+字段为 `text?: string`、`images?: string[]`、`openPanel?: boolean` 和 `focus?: boolean`。自 SDK **2.9.0** 起支持。 [接入示例](./ai-chat)
 
-- `setDraft(draft: AiDraftPayloadV1): Promise<void>`: 设置 AI 对话框草稿，支持 `text`、`images`、`openPanel`、`focus`。从 `2.9.0` 起支持。
-- `clearDraft(): Promise<void>`: 清空 AI 对话框草稿文本与图片。从 `2.9.0` 起支持。
-- `consumeStream(input: { stream: ReadableStream<Uint8Array>; signal?: AbortSignal }): Promise<void>`: 消费大角几何后端返回的流式响应。
-- `pushStreamEvent(event: AiStreamEventV1): void`: 底层事件推送接口，主要用于 SDK 内部或与大角几何后端联调；普通接入请优先使用 `consumeStream`。
+### `clearDraft()` {#ai-clear-draft}
+
+- **输入** · 无参数
+- **返回** · `Promise<void>`
+
+清空草稿文本和图片。自 SDK **2.9.0** 起支持。
+
+### `consumeStream()` {#ai-consume-stream}
+
+- **输入** · `input: { stream: ReadableStream<Uint8Array>; signal?: AbortSignal }`
+- **返回** · `Promise<void>`
+
+`stream` 为宿主收到的响应流，可传入 `aiRequest` 事件给出的 `signal` 来取消读取。自 SDK **2.8.0** 起支持。 [流式协议](./ai-chat)
+
+### `pushStreamEvent()` {#ai-push-stream-event}
+
+- **输入** · `event: AiStreamEventV1`
+- **返回** · `void`
+
+常规接入可使用 [`consumeStream()`](#ai-consume-stream)。 [事件协议](./ai-chat)
+
+### 示例 {#ai-example}
 
 ```typescript
 await editor.ai.setDraft({
-  text: '请根据这张图生成一道几何题',
-  images: ['https://example.com/figure.png'],
+  text: "请绘制一个等腰三角形。",
   openPanel: true,
   focus: true,
 });
-
-await editor.ai.clearDraft();
-
-editor.on('aiRequest', async ({ payload, signal }) => {
-  const response = await fetch('/api/ai/chat', {
-    method: 'POST',
-    body: JSON.stringify(payload),
-    signal,
-  });
-
-  await editor.ai.consumeStream({
-    stream: response.body!,
-    signal,
-  });
-});
 ```
 
-### 6. 图片素材库协议 (`resourceLibrary`)
+## 实例与生命周期 `editor`
 
-> 从 **2.11.0** 起支持。完整接入流程见 [画板插入图片素材](./image-material-library)。
+| 方法 | 用途 | 起始版本 |
+| --- | --- | --- |
+| [`resize()`](#instance-resize) | 重新测量容器并重绘画板 | `2.10.0` |
+| [`destroy()`](#instance-destroy) | 销毁编辑器并清理资源 | |
+| [`repl()`](#instance-repl) | 执行 REPL 指令 | `2.15.0` |
 
-`resourceLibrary` 是创建编辑器时传入的 Provider。用户打开图片素材入口、搜索或翻页时，SDK 会调用宿主实现的 `query` 方法；宿主返回图片列表后，由内嵌编辑器负责展示和插入画板。
+### `resize()` {#instance-resize}
 
-```typescript
-interface ResourceLibraryProvider {
-  query(
-    params: ResourceLibraryQuery,
-    context: { signal: AbortSignal },
-  ): Promise<ResourceLibraryResult>;
-}
-```
+- **输入** · 无参数
+- **返回** · `void`
 
-- `params.page` 从 `1` 开始，`params.pageSize` 最大为 `100`。
-- `params.keyword` 和 `params.mediaTypes` 是可选的搜索条件。
-- `context.signal` 用于取消已经失效的请求，宿主应将它传给 `fetch` 等异步操作。
-- 返回项必须包含唯一的 `id`、非空 `name`、`image/*` 类型和完整的 HTTP(S) 图片 URL。
-- 未配置 `resourceLibrary` 时，编辑器不会展示图片素材入口。
+SDK 会在容器尺寸变化时自动调用。宿主布局变化后也可手动调用。自 SDK **2.10.0** 起支持。
 
-### 7. 生命周期 API
+### `destroy()` {#instance-destroy}
 
-- `resize(): void`: 自 `2.10.0` 起支持。通知内嵌页重新测量容器并重绘画布。SDK 会在容器尺寸变化时自动调用；其它宿主布局变化后可手动调用。
-- `destroy(): Promise<void>`: 销毁 SDK 实例，移除 iframe、清理消息监听器，并取消未完成请求。
+- **输入** · 无参数
+- **返回** · `Promise<void>`
+
+移除 iframe、清理消息监听并取消未完成请求。
+
+### `repl()` {#instance-repl}
+
+- **输入** · `command: string`
+- **返回** · `Promise<ReplResult>`
+
+返回 `{ output: string }`。修改支持撤销，执行失败时已完成的修改会保留。调用不触发 `contentChange` 或 `slideChange`，可用 `getContent()` 读回内容。自 SDK **2.15.0** 起支持。 [指令参考](../repl)
+
+### 示例 {#instance-example}
 
 ```typescript
 editor.resize();
+const { output } = await editor.repl('def A := Point(0,0)');
+console.log(output);
 await editor.destroy();
 ```
 
-### 8. REPL API (`editor.repl`)
+## 宿主回调
 
-> 从 **2.15.0** 起支持。
+| 方法 | 用途 | 起始版本 |
+| --- | --- | --- |
+| [`resourceLibrary.query()`](#providers-resource-library-query) | 查询宿主图片素材和分页信息 | `2.11.0` |
+| [`masterTemplates.listSystem()`](#providers-master-templates-list-system) | 返回可供画板使用的系统母版列表 | `2.16.0` |
 
-`repl(command: string): Promise<ReplResult>`：执行 REPL 指令，返回 `{ output: string }`。修改支持撤销与重做。
+### `resourceLibrary.query()` {#providers-resource-library-query}
+
+- **输入** · `params: ResourceLibraryQuery, context: { signal: AbortSignal }`
+- **返回** · `Promise<ResourceLibraryResult>`
+
+作为创建参数传入。`page` 从 `1` 开始，`pageSize` 最大为 `100`，`signal` 用于取消过期请求。每张图片需要唯一 `id`、非空 `name`、`image/*` 类型和完整 HTTP(S) URL。自 SDK **2.11.0** 起支持。 [查询字段与返回结构](./image-material-library#provider-协议)
+
+### `masterTemplates.listSystem()` {#providers-master-templates-list-system}
+
+- **输入** · 无参数
+- **返回** · `Promise<MasterTemplateItem[]>`
+
+列表项包含 `id`、`name` 和 `content`，其中 `content` 为母版 JSON 字符串。可选字段为 `created_at` 和 `edited_at`。创建编辑器时提供回调并开启 `ui.masterTemplatePanel`。自 SDK **2.16.0** 起支持。 [字段与示例](./master-templates)
+
+### 示例 {#providers-example}
 
 ```typescript
-const { output } = await editor.repl('def A := Point(0,0)');
-console.log(output);
-await editor.history.undo();
+const result: ResourceLibraryResult = {
+  items: [{
+    id: "triangle",
+    name: "Triangle",
+    mediaType: "image/png",
+    url: "https://example.com/triangle.png",
+  }],
+  pageInfo: { page: 1, pageSize: 20, hasNext: false },
+};
 ```
-
-调用不触发 `contentChange` / `slideChange` 事件；读取最新内容请用 `editor.document.getContent()`。执行失败时，已完成的修改不会自动回滚。
-
-使用 `editor.repl('help')` 查看命令帮助，完整指令见 [REPL 能力](../repl)。
-
-### 9. 风格母版列表（`masterTemplates`）
-
-> 从 **2.16.0** 起支持。
-
-创建编辑器时传入 `masterTemplates.listSystem`，并设置 `ui.masterTemplatePanel: true`，可在画板内展示系统母版列表、封面和预览。列表及预览弹窗中的「应用」作用于当前画板。
-
-完整接入示例、字段说明与错误处理见[系统母版面板](./master-templates)。
 
 ## 事件监听
 
-使用 `editor.on(event, listener)` 订阅事件，返回值为取消订阅函数；也可以使用 `editor.off(event, listener)` 手动取消。
+| 方法或事件 | 用途 | 起始版本 |
+| --- | --- | --- |
+| [`on()`](#on) | 订阅事件，返回取消订阅函数 | |
+| [`off()`](#off) | 移除已注册的事件监听器 | |
+| [`ready`](#ready) | 内嵌页初始化完成 | |
+| [`contentChange`](#contentChange) | 工程内容发生变化 | |
+| [`slideChange`](#slideChange) | 当前画板发生切换 | |
+| [`save`](#save) | 宿主收到保存请求或保存成功通知 | |
+| [`aiRequest`](#aiRequest) | 编辑器请求宿主处理 AI 对话 | `2.8.0` |
+| [`aiCancel`](#aiCancel) | 当前 AI 请求被取消 | `2.8.0` |
 
-**支持的事件一览：**
+### `on()` {#on}
 
-| 事件名          | 事件数据                                                   | 说明                                                                             |
-| --------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `ready`         | `{ type: 'ready', mode, version }`                         | iframe 初始化完成                                                                |
-| `contentChange` | `{ type: 'contentChange', source: 'user', content }`       | 用户在 iframe 内编辑后回传完整 `FileContentLatest`                                  |
-| `slideChange`   | `{ type: 'slideChange', index }`                           | 用户在 iframe 内切换画板后回传当前索引                                           |
-| `save`          | `{ type: 'save', stage: 'request' \| 'success', content }` | `stage: 'request'` 时由宿主处理保存逻辑；`stage: 'success'` 时表示保存流程已完成 |
-| `aiRequest`     | `{ type: 'aiRequest', payload, signal }`                   | 内嵌编辑器请求宿主执行一次 AI 对话。从 `2.8.0` 起支持。                         |
-| `aiCancel`      | `{ type: 'aiCancel', runId, reason }`                      | 当前 AI 请求被取消。从 `2.8.0` 起支持。                                         |
+- **输入** · 事件名和对应的监听函数
+- **返回** · `() => void`，调用后取消订阅
 
----
+### `off()` {#off}
 
-### `ready` 事件
+- **输入** · 注册时使用的事件名和监听函数
+- **返回** · `void`
+
+### `ready` 事件 {#ready}
+
+- **载荷** · `{ type: 'ready', mode, version: string | null }`
 
 iframe 完成初始化后触发，可在此时读取内嵌页协议版本。
 
@@ -305,22 +495,21 @@ editor.on('ready', (event) => {
 });
 ```
 
----
+### `contentChange` 事件 {#contentChange}
 
-### `contentChange` 事件
+- **载荷** · `{ type: 'contentChange', source, content? }`。 `source` 标识变更来源，`content` 为 `FileContentLatest`。
 
-用户在 iframe 内对几何图形或画板结构做出任何修改后触发，回传完整的 `FileContentLatest`。
+编辑器内容变化后触发。
 
 ```typescript
 editor.on('contentChange', (event) => {
-  // event.source 固定为 'user'
   console.log('内容已更新', event.content);
 });
 ```
 
----
+### `slideChange` 事件 {#slideChange}
 
-### `slideChange` 事件
+- **载荷** · `{ type: 'slideChange', index: number }`
 
 用户在 iframe 内切换画板后触发，回传当前画板索引（从 0 开始）。
 
@@ -330,9 +519,10 @@ editor.on('slideChange', (event) => {
 });
 ```
 
----
+### `save` 事件 {#save}
 
-### `save` 事件
+- **载荷** · `{ type: 'save', stage: 'request' | 'success', content: FileContentLatest }`
+- **回调返回** · `request` 阶段返回 `{ status: 'success' }` 或 `{ status: 'error', message }`，支持异步返回。`success` 阶段可返回 `void`。
 
 `save` 事件分为两个阶段：
 
@@ -360,11 +550,10 @@ editor.on('save', async (event) => {
 });
 ```
 
-> **注意**：`request` 阶段的监听器必须返回一个 Promise（或使用 async 函数），否则 iframe 将无法收到宿主的处理结果。
+### `aiRequest` 事件 {#aiRequest}
 
----
-
-### `aiRequest` 事件
+- **载荷** · `{ type: 'aiRequest', payload: AiRunPayloadV1, signal: AbortSignal }`
+- **回调返回** · `void | Promise<void>`。自 SDK **2.8.0** 起支持。
 
 当用户在内嵌编辑器中发起 AI 对话时触发。宿主需要在回调中把 `payload` 原样发给宿主后端，由宿主后端转发到大角几何后端，并通过 `editor.ai.consumeStream()` 处理返回结果。
 
@@ -390,9 +579,9 @@ editor.on('aiRequest', async ({ payload, signal }) => {
 
 `payload` 是编辑器生成的 AI 请求上下文，普通接入场景请按原样转发；完整流程见 [编辑器 AI 对话](./ai-chat)。
 
----
+### `aiCancel` 事件 {#aiCancel}
 
-### `aiCancel` 事件
+- **载荷** · `{ type: 'aiCancel', runId: string | null, reason }`. 自 SDK **2.8.0** 起支持。
 
 当用户取消、后续请求覆盖当前请求，或 SDK 实例销毁时触发。
 

@@ -1,96 +1,123 @@
 ---
 title: SDK 2.x Presentation Mode
-description: Presentation-mode entry points, methods, and usage focus
+description: Look up presentation setup options, slide controls, and events
+outline: 2
 ---
 
 # Presentation Mode
 
-Presentation mode is primarily for content distribution and display scenarios in third-party systems, such as online question banks and courseware platforms.
-
-## Characteristics
-
-- **Lightweight and efficient**: Does not load the editing toolset, resulting in lower resource usage.
-- **Deep control**: Supports precise intervention in canvas state via API.
+Embed a Dino-GSP board in a question bank, lesson, or other host application. Select a method to jump to its inputs, return value, and example on this page.
 
 ## Creating an Instance
 
-```typescript
-import { createPresentation, EmbeddedPresentation } from '@dajiaoai/algeo-sdk';
+| Method | Purpose |
+| --- | --- |
+| [`createPresentation()`](#create-presentation) | Create a presentation and optionally load a share |
 
-/**
- * @param container  DOM node to mount the canvas
- * @param options    Initialization options
- */
-const presentation: EmbeddedPresentation = await createPresentation(container, {
-  auth: { appId: 'YTVJDQZR' },
-  shareId: 'optional-initial-id',
+### `createPresentation()` {#create-presentation}
+
+- **Input** · `container: HTMLElement` and optional [`options: AlgeoPresentationCreateOptions`](#create-options)
+- **Returns** · `Promise<EmbeddedPresentation>`, which resolves once the instance has initialized
+
+```typescript
+import { createPresentation } from '@dajiaoai/algeo-sdk';
+
+const presentation = await createPresentation(container, {
+  auth: { appId: 'YOUR_APP_ID' },
+  shareId: '33TA3484',
 });
 ```
 
-See [SDK Authorization](./auth) for application registration, local use, and initialization errors.
+### Create Options {#create-options}
 
-### Create Options (`AlgeoPresentationCreateOptions`)
+| Option | Type | Description | Since SDK |
+| --- | --- | --- | --- |
+| `auth.appId` | `string` | Open Platform app ID. Provide it when calling authorized methods from a public or LAN host. | |
+| `shareId` | `string` | Optional share ID to load during initialization. | |
+| `ui` | `AlgeoPresentationUiConfig` | Optional [presentation UI visibility settings](#ui-configuration). | |
+| `fonts` | `AlgeoFontConfig` | Optional [font resources and default font](./fonts). | `2.12.0` |
 
-| Option       | Type                                | Required | Description                                                       |
-| ------------ | ----------------------------------- | -------- | ----------------------------------------------------------------- |
-| `auth.appId` | `string`                            | Required outside the local environment | Open Platform application ID for programmatic presentation controls |
-| `shareId`    | `string`                            | no       | Shared file ID to load during initialization                     |
-| `ui`         | `AlgeoPresentationUiConfig`         | no       | Presentation UI visibility configuration                         |
-| `fonts`      | `AlgeoFontConfig`                   | no       | Font resources and default font. Supported since `2.12.0`.       |
+See [SDK Authorization](./auth) for app registration, local testing, and host allowlist rules.
 
-Editor and presentation modes use the same `fonts` protocol. See [Custom Fonts](./fonts).
+## Content and Slide Navigation {#api-reference}
 
-### UI Configuration
+| Method | Purpose |
+| --- | --- |
+| [`loadShareById()`](#load-share-by-id) | Load a shared project |
+| [`loadFile()`](#load-file) | Load a parsed project file |
+| [`getSlideCount()`](#get-slide-count) | Get the number of slides in the current project |
+| [`switchSlide()`](#switch-slide) | Switch to a specified slide |
+
+The SDK applies the [authorization rules](./auth) when first calling these methods. If the app or host check fails, the method rejects.
+
+### `loadShareById()` {#load-share-by-id}
+
+- **Input** · `id: string`, a Dino-GSP share ID such as `33TA3484`
+- **Returns** · `Promise<LoadShareByIdResult>`, which resolves once the content is loaded
+
+### `loadFile()` {#load-file}
+
+- **Input** · `content: FileContentInput`, the complete JSON object parsed from an `.algeo` file
+- **Returns** · `Promise<LoadFileResult>`, which resolves once the content is loaded
+
+See the [Dino-GSP Project File Protocol](/en/reference/algeo-file-protocol) for fields and types.
+
+### `getSlideCount()` {#get-slide-count}
+
+- **Input** · No arguments
+- **Returns** · `Promise<{ count: number }>`
+
+### `switchSlide()` {#switch-slide}
+
+- **Input** · `index: number`, a zero-based slide index
+- **Returns** · `Promise<SwitchSlideResult>`, which resolves after the slide changes
+
+### Example {#slides-example}
 
 ```typescript
-const presentation: EmbeddedPresentation = await createPresentation(container, {
-  auth: { appId: 'YTVJDQZR' },
-  ui: {
-    logo: true,
-    slidePanel: true,
-    pencilToolbar: true,
-    zoomControl: true,
-  },
-});
+await presentation.loadShareById('33TA3484');
+const { count } = await presentation.getSlideCount();
+
+if (count > 1) {
+  await presentation.switchSlide(1);
+}
 ```
 
-| Property             | Type      | Default | Description                                                   |
-| -------------------- | --------- | ------- | ------------------------------------------------------------- |
-| `ui.logo`            | `boolean` | `true`  | Whether to show the logo watermark. Supported since `2.7.0`.  |
-| `ui.slidePanel`      | `boolean` | `true`  | Whether to show the slide manager. Supported since `2.10.0`.  |
-| `ui.pencilToolbar`   | `boolean` | `true`  | Whether to show the pencil toolbar. Supported since `2.10.0`. |
-| `ui.zoomControl`     | `boolean` | `true`  | Whether to show the zoom controls. Supported since `2.10.0`.  |
+## UI and Master Templates `presentation.mode`
 
-## API Reference
+| Method | Purpose | Since SDK |
+| --- | --- | --- |
+| [`getUiConfig()`](#get-ui-config) | Read the SDK’s cached UI settings | |
+| [`setUiConfig()`](#set-ui-config) | Update the visibility of UI controls | |
+| [`setMasterTemplate()`](#set-master-template) | Apply a master template to the loaded slides | `2.9.0` |
 
-The first call to an authorized method such as `switchSlide` checks `auth.appId` and the host name against the Open Platform allowlist. The method rejects if the check fails.
+### `getUiConfig()` {#get-ui-config}
 
-### `loadShareById(id: string): Promise<{ success: true }>`
+- **Input** · No arguments
+- **Returns** · `AlgeoPresentationUiConfig`, the SDK’s current cached UI settings
 
-Load content by a Dino-GSP share ID.
+### `setUiConfig()` {#set-ui-config}
 
-- **Parameter**: `id`: string (e.g. `'33TA3484'`)
-- **Returns**: `{ success: true }`
+- **Input** · `config: Partial<AlgeoPresentationUiConfig>`. Include the fields to update.
+- **Returns** · `Promise<void>`
 
-### `loadFile(content: FileContentInput): Promise<{ success: true }>`
+### UI Configuration {#ui-configuration}
 
-- `content` accepts the complete JSON object parsed from an `.algeo` file. See the [Dino-GSP Project File Protocol](/en/reference/algeo-file-protocol).
+| Property | Type | Default | Description | Since SDK |
+| --- | --- | --- | --- | --- |
+| `logo` | `boolean` | `true` | Show the brand watermark. | `2.7.0` |
+| `slidePanel` | `boolean` | `true` | Show the slide manager. It is hidden for single-slide projects. | `2.10.0` |
+| `pencilToolbar` | `boolean` | `true` | Show the annotation toolbar. | `2.10.0` |
+| `zoomControl` | `boolean` | `true` | Show the zoom controls. | `2.10.0` |
 
-### `switchSlide(index: number): Promise<{ success: true }>`
+### `setMasterTemplate()` {#set-master-template}
 
-Jump to the slide at the specified index (0-based).
+- **Input** · `template: string`, a master template JSON string
+- **Returns** · `Promise<{ success: true }>`
 
-- **Parameter**: `index`: number
+Available since SDK **2.9.0**. A master template can align backgrounds, grids, axes, and default object styles across the loaded slides. [Master template format and examples](./master-templates#setting-a-master-template-through-the-api) · [Download a master template](https://dajiaoai.com/master-templates)
 
-### `getSlideCount(): Promise<{ count: number }>`
-
-Get the total number of slides in the current document.
-
-### `mode`
-
-- `getUiConfig()`: Get the current UI configuration.
-- `setUiConfig(config)`: Update the UI configuration.
-- `setMasterTemplate(template)`: Apply the master template style to the currently loaded slides.
+### Example {#mode-example}
 
 ```typescript
 await presentation.mode.setUiConfig({
@@ -98,45 +125,69 @@ await presentation.mode.setUiConfig({
   pencilToolbar: false,
   zoomControl: false,
 });
-```
 
-#### `mode.setMasterTemplate(template: string)`
-
-Starting from `2.9.0`, presentation mode supports applying a master template through `mode.setMasterTemplate` to align canvas backgrounds, grids, axes, and default object styles across the currently loaded slides. 
-
-```typescript
 await presentation.mode.setMasterTemplate(masterTemplateContent);
 ```
 
-You can download master template data that can be passed directly to `setMasterTemplate` from the [Dino-GSP master template page](https://dajiaoai.com/master-templates).
+## Instance and Lifecycle
 
-### `resize(): void`
+| Method | Purpose | Since SDK |
+| --- | --- | --- |
+| [`resize()`](#resize) | Remeasure the container and redraw the board | `2.10.0` |
+| [`destroy()`](#destroy) | Destroy the instance and release its resources | |
 
-Supported since `2.10.0`.
+### `resize()` {#resize}
 
-Ask the embedded page to remeasure its container and redraw the canvas. The SDK calls
-this automatically when the container size changes; call
-`presentation.resize()` manually after other host layout changes when needed.
+- **Input** · No arguments
+- **Returns** · `void`
 
-### `destroy(): Promise<void>`
+Available since SDK **2.10.0**. The SDK calls this automatically when the container changes size. The host can also call it after a layout change or after expanding a panel.
 
-Destroy the instance, remove the iframe and listeners, and reject all pending requests.
+### `destroy()` {#destroy}
+
+- **Input** · No arguments
+- **Returns** · `Promise<void>`
+
+Removes the iframe and its communication listeners and rejects pending requests.
+
+### Example {#lifecycle-example}
+
+```typescript
+presentation.resize();
+await presentation.destroy();
+```
 
 ## Event Subscription
 
-`on(event, listener)` returns an unsubscribe function that should be called before component unmount or instance destruction to avoid memory leaks.
+| Method or event | Purpose |
+| --- | --- |
+| [`on()`](#on) | Subscribe to an event and receive an unsubscribe function |
+| [`off()`](#off) | Remove a registered listener |
+| [`ready`](#ready) | The iframe has initialized |
+
+### `on()` {#on}
+
+- **Input** · The event name and its listener
+- **Returns** · `() => void`. Call it to unsubscribe.
+
+### `off()` {#off}
+
+- **Input** · The event name and the original listener
+- **Returns** · `void`
+
+### `ready` Event {#ready}
+
+- **Payload** · `{ type: 'ready', mode: 'presentation', version: string | null }`. `version` is the iframe protocol version.
+
+After `await createPresentation()` resolves, read `presentation.ready` and `presentation.version` directly. To listen for initialization, subscribe before calling `initialize()`.
 
 ```typescript
-// Subscribe to the ready event; proceed with operations once the canvas is ready
-const unsubscribe = presentation.on('ready', (event) => {
-  console.log('Canvas ready, iframe version:', event.version);
-  console.log('Current mode:', event.mode);
-});
+import { EmbeddedPresentation } from '@dajiaoai/algeo-sdk';
 
-// Unsubscribe when no longer needed
+const presentation = new EmbeddedPresentation(container);
+const unsubscribe = presentation.on('ready', ({ version }) => {
+  console.log('iframe protocol version:', version);
+});
+await presentation.initialize({ shareId: '33TA3484' });
 unsubscribe();
 ```
-
-| Event   | Triggered when                                      | Callback type                                              |
-| ------- | --------------------------------------------------- | ---------------------------------------------------------- |
-| `ready` | iframe finishes initialization; API calls can begin | `{ type: 'ready', mode: string, version: string \| null }` |

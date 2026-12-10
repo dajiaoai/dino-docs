@@ -1,97 +1,123 @@
 ---
 title: SDK 2.x 演示模式
-description: 查询新版演示模式的初始化方式、核心方法与适用场景
+description: 查询演示模式的初始化参数、画板控制方法与事件
+outline: 2
 ---
 
-# 演示模式 (Presentation Mode)
+# 演示模式
 
-演示模式主要用于第三方系统中的内容分发与展示场景，如在线题库、课件系统等。
-
-## 场景特点
-
-- **轻量高效**：不加载编辑工具集，资源占用更小。
-- **深度控制**：支持通过 API 精确干预画板状态。
+将大角几何画板嵌入题库、课件等应用。按章节查找方法，点击方法名可跳到本节的输入、返回值和示例。
 
 ## 实例创建
 
-```typescript
-import { createPresentation, EmbeddedPresentation } from '@dajiaoai/algeo-sdk';
+| 方法 | 用途 |
+| --- | --- |
+| [`createPresentation()`](#create-presentation) | 创建演示实例，可加载指定分享 |
 
-/**
- * @param container 挂载的 DOM 节点
- * @param options 初始化选项
- */
-const presentation: EmbeddedPresentation = await createPresentation(container, {
-  auth: { appId: 'YTVJDQZR' },
-  shareId: '可选初始 ID',
+### `createPresentation()` {#create-presentation}
+
+- **输入** · `container: HTMLElement` 和可选的 [`options: AlgeoPresentationCreateOptions`](#create-options)
+- **返回** · `Promise<EmbeddedPresentation>`，初始化完成后返回实例
+
+```typescript
+import { createPresentation } from '@dajiaoai/algeo-sdk';
+
+const presentation = await createPresentation(container, {
+  auth: { appId: 'YOUR_APP_ID' },
+  shareId: '33TA3484',
 });
 ```
 
-`appId` 注册、本地免填规则和初始化失败处理见 [SDK 鉴权说明](./auth)。
+### 创建参数 {#create-options}
 
-### 创建参数 (`AlgeoPresentationCreateOptions`)
+| 参数 | 类型 | 说明 | 起始版本 |
+| --- | --- | --- | --- |
+| `auth.appId` | `string` | 开放平台应用 ID。在公网或局域网调用需要授权的方法时提供。 | |
+| `shareId` | `string` | 可选。初始化时加载的分享 ID。 | |
+| `ui` | `AlgeoPresentationUiConfig` | 可选。[演示界面的显示配置](#ui-configuration)。 | |
+| `fonts` | `AlgeoFontConfig` | 可选。[字体资源及默认字体](./fonts)。 | `2.12.0` |
 
-| 参数         | 类型                                | 必填 | 说明                                                   |
-| ------------ | ----------------------------------- | ---- | ------------------------------------------------------ |
-| `auth.appId` | `string`                            | 非本机环境必填 | 开放平台应用 ID，用于授权演示模式的 SDK 控制能力 |
-| `shareId`    | `string`                            | 否   | 初始化时加载的分享文件 ID                              |
-| `ui`         | `AlgeoPresentationUiConfig`         | 否   | 演示模式 UI 显隐配置                                   |
-| `fonts`      | `AlgeoFontConfig`                   | 否   | 字体资源及默认字体配置。从 `2.12.0` 起支持。           |
+应用注册、本地联调和域名白名单规则见 [SDK 鉴权说明](./auth)。
 
-编辑和演示模式使用同一套 `fonts` 协议，详见[自定义字体](./fonts)。
+## 内容加载与切页 {#api-参考}
 
-### UI 配置
+| 方法 | 用途 |
+| --- | --- |
+| [`loadShareById()`](#load-share-by-id) | 加载分享内容 |
+| [`loadFile()`](#load-file) | 加载解析后的工程文件 |
+| [`getSlideCount()`](#get-slide-count) | 读取当前工程的画板总数 |
+| [`switchSlide()`](#switch-slide) | 切换到指定画板 |
+
+首次调用这些方法时，SDK 按 [鉴权规则](./auth) 校验应用和宿主主机名。校验失败时，方法会拒绝。
+
+### `loadShareById()` {#load-share-by-id}
+
+- **输入** · `id: string`，大角几何分享 ID，如 `33TA3484`
+- **返回** · `Promise<LoadShareByIdResult>`，Promise 完成表示内容已加载
+
+### `loadFile()` {#load-file}
+
+- **输入** · `content: FileContentInput`，解析后的完整 `.algeo` JSON 对象
+- **返回** · `Promise<LoadFileResult>`，Promise 完成表示内容已加载
+
+字段定义见[大角工程文件数据协议](/reference/algeo-file-protocol)。
+
+### `getSlideCount()` {#get-slide-count}
+
+- **输入** · 无参数
+- **返回** · `Promise<{ count: number }>`
+
+### `switchSlide()` {#switch-slide}
+
+- **输入** · `index: number`，从 `0` 开始
+- **返回** · `Promise<SwitchSlideResult>`，Promise 完成表示切页成功
+
+### 示例 {#slides-example}
 
 ```typescript
-const presentation: EmbeddedPresentation = await createPresentation(container, {
-  auth: { appId: 'YTVJDQZR' },
-  ui: {
-    logo: true,
-    slidePanel: true,
-    pencilToolbar: true,
-    zoomControl: true,
-  },
-});
+await presentation.loadShareById('33TA3484');
+const { count } = await presentation.getSlideCount();
+
+if (count > 1) {
+  await presentation.switchSlide(1);
+}
 ```
 
-| 属性               | 类型      | 默认值 | 说明                                     |
-| ------------------ | --------- | ------ | ---------------------------------------- |
-| `ui.logo`          | `boolean` | `true` | 是否显示 logo 水印。从 `2.7.0` 起支持。  |
-| `ui.slidePanel`    | `boolean` | `true` | 是否显示画板管理器。单个画板时不显示。从 `2.10.0` 起支持。 |
-| `ui.pencilToolbar` | `boolean` | `true` | 是否显示教具栏。从 `2.10.0` 起支持。     |
-| `ui.zoomControl`   | `boolean` | `true` | 是否显示放大缩小栏。从 `2.10.0` 起支持。 |
+## 界面与母版 `presentation.mode`
 
-## API 参考
+| 方法 | 用途 | 起始版本 |
+| --- | --- | --- |
+| [`getUiConfig()`](#get-ui-config) | 读取 SDK 缓存的界面配置 | |
+| [`setUiConfig()`](#set-ui-config) | 更新界面控件的显隐 | |
+| [`setMasterTemplate()`](#set-master-template) | 为已加载的画板应用母版风格 | `2.9.0` |
 
-首次调用 `switchSlide` 等需要授权的方法时，SDK 校验 `auth.appId` 和宿主主机名。校验失败时，该方法返回错误。
+### `getUiConfig()` {#get-ui-config}
 
-### `loadShareById(id: string): Promise<{ success: true }>`
+- **输入** · 无参数
+- **返回** · `AlgeoPresentationUiConfig`，SDK 当前缓存的界面配置
 
-根据大角几何分享 ID 加载内容。
+### `setUiConfig()` {#set-ui-config}
 
-- **参数**: `id`: string (如 '33TA3484')
-- **返回**: `{ success: true }`
+- **输入** · `config: Partial<AlgeoPresentationUiConfig>`，传入需要更新的字段
+- **返回** · `Promise<void>`
 
-### `loadFile(content: FileContentInput): Promise<{ success: true }>`
+### UI 配置 {#ui-configuration}
 
+| 属性 | 类型 | 默认值 | 说明 | 起始版本 |
+| --- | --- | --- | --- | --- |
+| `logo` | `boolean` | `true` | 显示品牌水印。 | `2.7.0` |
+| `slidePanel` | `boolean` | `true` | 显示画板管理器。单个画板时隐藏。 | `2.10.0` |
+| `pencilToolbar` | `boolean` | `true` | 显示批注工具栏。 | `2.10.0` |
+| `zoomControl` | `boolean` | `true` | 显示缩放控件。 | `2.10.0` |
 
-- `content` 接收解析后的完整 `.algeo` 文件内容（JSON 对象）。详见[大角工程文件数据协议](/reference/algeo-file-protocol)。
+### `setMasterTemplate()` {#set-master-template}
 
-### `switchSlide(index: number): Promise<{ success: true }>`
+- **输入** · `template: string`，母版 JSON 字符串
+- **返回** · `Promise<{ success: true }>`
 
-跳转到指定序号的画板（从 0 开始计数）。
+自 SDK **2.9.0** 起支持。母版可统一当前画板的背景、网格、坐标轴和默认对象样式。 [母版格式与示例](./master-templates#通过-api-设置母版) · [下载母版数据](https://dajiaoai.com/master-templates)
 
-- **参数**: `index`: number
-
-### `getSlideCount(): Promise<{ count: number }>`
-
-获取当前文档的总画板数量。
-
-### `mode`
-
-- `getUiConfig()`：获取当前 UI 配置。
-- `setUiConfig(config)`：更新 UI 配置。
-- `setMasterTemplate(template)`：将母版风格应用到当前加载的画板。
+### 示例 {#mode-example}
 
 ```typescript
 await presentation.mode.setUiConfig({
@@ -99,44 +125,69 @@ await presentation.mode.setUiConfig({
   pencilToolbar: false,
   zoomControl: false,
 });
-```
 
-#### `mode.setMasterTemplate(template: string)`
-
-从 `2.9.0` 起，演示模式支持通过 `mode.setMasterTemplate` 将母版风格应用到当前加载的画板，用于统一画板背景、网格、坐标轴和默认对象样式。
-
-```typescript
 await presentation.mode.setMasterTemplate(masterTemplateContent);
 ```
 
-您可以在[大角母版页](https://dajiaoai.com/master-templates)下载可直接传入 `setMasterTemplate` 的母版数据。
+## 实例与生命周期
 
-### `resize(): void`
+| 方法 | 用途 | 起始版本 |
+| --- | --- | --- |
+| [`resize()`](#resize) | 重新测量容器并重绘画板 | `2.10.0` |
+| [`destroy()`](#destroy) | 销毁实例并清理资源 | |
 
-自 `2.10.0` 起支持。
+### `resize()` {#resize}
 
-通知内嵌页重新测量容器并重绘画布。SDK 会在容器尺寸变化时自动调用；
-布局切换或面板展开后也可手动调用 `presentation.resize()`。
+- **输入** · 无参数
+- **返回** · `void`
 
-### `destroy(): Promise<void>`
+自 SDK **2.10.0** 起支持。SDK 会在容器尺寸改变时自动调用，切换布局或展开面板后也可手动调用。
 
-销毁当前实例，移除 iframe 和通信监听，并拒绝所有尚未完成的请求。
+### `destroy()` {#destroy}
+
+- **输入** · 无参数
+- **返回** · `Promise<void>`
+
+移除 iframe 和通信监听器，并拒绝未完成的请求。
+
+### 示例 {#lifecycle-example}
+
+```typescript
+presentation.resize();
+await presentation.destroy();
+```
 
 ## 事件订阅
 
-`on(event, listener)` 返回一个取消订阅函数，应在组件卸载或实例销毁前调用以避免内存泄漏。
+| 方法或事件 | 用途 |
+| --- | --- |
+| [`on()`](#on) | 订阅事件并获得取消订阅函数 |
+| [`off()`](#off) | 移除已注册的监听器 |
+| [`ready`](#ready) | iframe 完成初始化 |
+
+### `on()` {#on}
+
+- **输入** · 事件名和监听函数
+- **返回** · `() => void`，调用后取消订阅
+
+### `off()` {#off}
+
+- **输入** · 注册时使用的事件名和监听函数
+- **返回** · `void`
+
+### `ready` 事件 {#ready}
+
+- **载荷** · `{ type: 'ready', mode: 'presentation', version: string | null }`。`version` 是 iframe 协议版本。
+
+通过 `await createPresentation()` 创建实例后，可直接读取 `presentation.ready` 和 `presentation.version`。需要监听初始化事件时，在 `initialize()` 前订阅。
 
 ```typescript
-// 订阅 ready 事件，画板就绪后再执行后续操作
-const unsubscribe = presentation.on('ready', (event) => {
-  console.log('画板就绪，iframe 版本：', event.version);
-  console.log('当前模式：', event.mode);
-});
+import { EmbeddedPresentation } from '@dajiaoai/algeo-sdk';
 
-// 不再需要时取消订阅
+const presentation = new EmbeddedPresentation(container);
+const unsubscribe = presentation.on('ready', ({ version }) => {
+  console.log('iframe 协议版本', version);
+});
+await presentation.initialize({ shareId: '33TA3484' });
 unsubscribe();
 ```
-
-| 事件名  | 触发时机                          | 回调参数类型                                               |
-| ------- | --------------------------------- | ---------------------------------------------------------- |
-| `ready` | iframe 完成初始化，可开始调用方法 | `{ type: 'ready', mode: string, version: string \| null }` |
