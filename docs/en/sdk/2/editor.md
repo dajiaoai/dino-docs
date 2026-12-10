@@ -81,7 +81,7 @@ See [Custom Fonts](./fonts) for the type definitions, URL/base64 setup, and vali
 
 ### 1. Document API (`editor.document`)
 
-Handles overall content loading and retrieval.
+Load, read, and export the entire project.
 
 - `loadContent(content: FileContentInput): Promise<void>` accepts the complete JSON object parsed from an `.algeo` file and replaces the current board content.
 - `getContent(): Promise<FileContentLatest>`: Retrieve the complete DSL data from the current editor.
@@ -92,6 +92,14 @@ const currentContent = await editor.document.getContent();
 ```
 
 `loadContent` replaces the current project content and synchronizes editor state. `getContent` reads the latest content from the embedded editor and is useful as a final check before saving.
+
+#### Export Offline HTML {#offline-html}
+
+`editor.document.exportOfflineHtml(options?)` packages every slide in the current project into a single HTML file that opens in a browser offline. The file embeds images that can be retrieved and omits AI conversations. **Available since SDK `2.18.0`.**
+
+- `fileName` sets the file name. Leave it blank to use the default.
+- `ui.logo`, `ui.pencilToolbar`, and `ui.zoomControl` control the brand logo, annotation toolbar, and zoom and fullscreen controls. Each is visible by default and can be hidden with `false`.
+- Use the returned `blob` and `fileName` to save the file.
 
 ### 2. Slides API (`editor.slides`)
 

@@ -76,7 +76,7 @@ interface AlgeoEditorCreateOptions {
 
 ### 1. 文档 API (`editor.document`)
 
-处理内容的整体加载与获取。
+加载、读取和导出整个工程。
 
 - `loadContent(content: FileContentInput): Promise<void>` 接收解析后的完整 `.algeo` 文件内容（JSON 对象），并覆盖当前画板。
 - `getContent(): Promise<FileContentLatest>`: 获取当前编辑器中的完整 DSL 数据。
@@ -87,6 +87,14 @@ const currentContent = await editor.document.getContent();
 ```
 
 调用 `loadContent` 会替换当前工程内容，并触发编辑器内部状态同步；调用 `getContent` 会从内嵌编辑器读取最新内容，适合保存前兜底确认。
+
+#### 导出离线 HTML {#offline-html}
+
+`editor.document.exportOfflineHtml(options?)` 将当前工程的全部画板打包成一个 HTML 文件，可在浏览器中断网演示。文件包含可读取的图片，导出时会省略 AI 对话。 **自 SDK `2.18.0` 起支持。** 
+- `fileName` 设置文件名，留空时使用默认值。
+- `ui.logo`、`ui.pencilToolbar`、`ui.zoomControl` 分别控制品牌标识、批注工具栏、缩放与全屏。默认显示，设为 `false` 隐藏。
+- 宿主使用返回的 `blob` 和 `fileName` 保存文件。
+
 
 ### 2. 画板 API (`editor.slides`)
 
