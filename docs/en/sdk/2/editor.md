@@ -66,7 +66,7 @@ interface AlgeoEditorCreateOptions {
 
 | Option            | Type                      | Required | Description                                                         |
 | ----------------- | ------------------------- | -------- | ------------------------------------------------------------------- |
-| `auth.appId`      | `string`                  | Required outside the local environment | Open Platform application ID |
+| `auth.appId`      | `string`                  | yes      | Open Platform application ID |
 | `shareId`         | `string`                  | no       | Shared file ID to load during initialization                        |
 | `initialContent`  | `FileContentInput`        | no       | Complete JSON object parsed from an `.algeo` file. Takes precedence over `shareId`.                |
 | `initialMode`      | `'2d' \| '3d'`         | no       | Blank board mode; defaults to `'2d'`. Supported since `2.15.0`.                                |

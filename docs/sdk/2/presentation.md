@@ -32,7 +32,7 @@ const presentation = await createPresentation(container, {
 
 | 参数 | 类型 | 说明 | 起始版本 |
 | --- | --- | --- | --- |
-| `auth.appId` | `string` | 开放平台应用 ID。在公网或局域网调用需要授权的方法时提供。 | |
+| `auth.appId` | `string` | 开放平台应用 ID。初始化时填写。 | |
 | `shareId` | `string` | 可选。初始化时加载的分享 ID。 | |
 | `ui` | `AlgeoPresentationUiConfig` | 可选。[演示界面的显示配置](#ui-configuration)。 | |
 | `fonts` | `AlgeoFontConfig` | 可选。[字体资源及默认字体](./fonts)。 | `2.12.0` |

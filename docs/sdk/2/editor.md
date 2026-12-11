@@ -64,7 +64,7 @@ interface AlgeoEditorCreateOptions {
 
 | 参数              | 类型                      | 必填 | 说明                                                         |
 | ----------------- | ------------------------- | ---- | ------------------------------------------------------------ |
-| `auth.appId`      | `string`                  | 非本机环境必填 | 开放平台应用 ID |
+| `auth.appId`      | `string`                  | 是   | 开放平台应用 ID |
 | `shareId`         | `string`                  | 否   | 初始化时加载的分享文件 ID                                    |
 | `initialContent`  | `FileContentInput`        | 否   | 解析后的完整 `.algeo` 文件内容（JSON 对象），优先级高于 `shareId`                            |
 | `initialMode`      | `'2d' \| '3d'`         | 否   | 空白画板模式，默认 `'2d'`。从 `2.15.0` 起支持。                                   |

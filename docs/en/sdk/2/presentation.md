@@ -32,7 +32,7 @@ const presentation = await createPresentation(container, {
 
 | Option | Type | Description | Since SDK |
 | --- | --- | --- | --- |
-| `auth.appId` | `string` | Open Platform app ID. Provide it when calling authorized methods from a public or LAN host. | |
+| `auth.appId` | `string` | Open Platform application ID. Set it during initialization. | |
 | `shareId` | `string` | Optional share ID to load during initialization. | |
 | `ui` | `AlgeoPresentationUiConfig` | Optional [presentation UI visibility settings](#ui-configuration). | |
 | `fonts` | `AlgeoFontConfig` | Optional [font resources and default font](./fonts). | `2.12.0` |

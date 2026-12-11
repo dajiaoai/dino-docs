@@ -106,7 +106,7 @@ const editor = await create(container, {
 
 ## 4. 获取 appId
 
-正式接入演示或编辑模式时，使用 `auth.appId` 完成应用鉴权。
+初始化演示或编辑模式时，请填写 `auth.appId` 完成应用鉴权。
 
 1. **访问开发者控制台**：前往 [大角开放平台控制台](https://open.dajiaoai.com/console/dashboard)
 2. **注册应用**：在[控制台](https://open.dajiaoai.com/console)中创建新应用并填写应用信息
