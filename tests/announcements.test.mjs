@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { test } from 'node:test';
 import ts from 'typescript';
 
@@ -33,6 +33,13 @@ const pages = ['', 'en/'].flatMap(prefix => {
   });
 });
 const announcements = loader.transform(pages);
+
+test('public asset directories do not shadow extensionless announcement URLs', () => {
+  for (const { url } of pages) {
+    const assetPath = new URL(`../docs/public${url}`, import.meta.url);
+    assert.ok(!statSync(assetPath, { throwIfNoEntry: false })?.isDirectory(), url);
+  }
+});
 
 test('every existing article keeps its URL, has valid metadata, and sorts by publication date', () => {
   assert.equal(announcements.length, pages.length);
