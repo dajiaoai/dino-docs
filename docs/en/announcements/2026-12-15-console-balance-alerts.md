@@ -1,12 +1,12 @@
 ---
-title: Console Balance Alerts Now Available
+title: Account Balance Alerts Now Available
 description: Set up email and SMS alerts for low credit balances, credit packs running low, and upcoming pack expirations.
 date: "2026-12-15"
 modules: [console]
 topics: [billing]
 ---
 
-# Console Balance Alerts Now Available
+# Account Balance Alerts Now Available
 
 Balance alerts are now available in the Dino-GSP Open Platform console. If you use API or MCP features billed in credits, you can set up alerts for your balance and credit packs so you have time to top up or purchase another pack.
 
