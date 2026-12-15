@@ -11,7 +11,7 @@ import './mathExplainerLanding.css';
 const { lang } = useData();
 const locale = computed(() => lang.value.startsWith('en') ? 'en' : 'zh');
 const guide = computed(() => withBase(`${locale.value === 'en' ? '/en' : ''}/ai/skill/math-explainer`));
-const repository = 'https://github.com/dajiaoai/dino-math-explainer/tree/main';
+const repository = 'https://github.com/dajiaoai/skill-math-explainer/tree/main';
 const landing = ref<HTMLElement>();
 const showEquation = ref(false);
 const equation = '3² + 4² = 5²';

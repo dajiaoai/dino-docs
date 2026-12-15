@@ -32,4 +32,4 @@ Follow the repository instructions to install or import the complete `dino-math-
 
 > Create a set of ninth-grade exercises on inverse proportion. Cover the graph, where each branch increases or decreases, and how the area of a rectangle relates to the constant. Draft the lesson plan first, mark when to ask questions and reveal answers, and wait for my approval before building the lesson.
 
-[Open the GitHub repository and installation guide](https://github.com/dajiaoai/dino-math-explainer/blob/main/README.en.md)
+[Open the GitHub repository and installation guide](https://github.com/dajiaoai/skill-math-explainer/blob/main/README.en.md)

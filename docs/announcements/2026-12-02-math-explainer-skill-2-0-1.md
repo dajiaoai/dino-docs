@@ -32,4 +32,4 @@ topics: [teaching]
 
 > 给九年级设计一组反比例函数课堂练习，涵盖图象、增减性和面积关系。先给我教学方案，标出提问和揭晓答案的时机，等我确认后再制作课件。
 
-[查看 GitHub 仓库与安装说明](https://github.com/dajiaoai/dino-math-explainer)
+[查看 GitHub 仓库与安装说明](https://github.com/dajiaoai/skill-math-explainer)

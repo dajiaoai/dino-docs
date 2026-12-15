@@ -7,8 +7,8 @@ export type MathExplainerPlatform = { icon: string; name: string; nameEn?: strin
 );
 
 export const installPrompt = {
-  zh: '请按 https://github.com/dajiaoai/dino-math-explainer 的 README\n把 dino-math-explainer 安装到当前项目，并确认工作台能识别它。',
-  en: 'Follow the README at https://github.com/dajiaoai/dino-math-explainer\nto install dino-math-explainer in this project and confirm that the workspace recognizes it.',
+  zh: '请按 https://github.com/dajiaoai/skill-math-explainer 的 README\n把 dino-math-explainer 安装到当前项目，并确认工作台能识别它。',
+  en: 'Follow the README at https://github.com/dajiaoai/skill-math-explainer\nto install dino-math-explainer in this project and confirm that the workspace recognizes it.',
 };
 
 const prefill = (url: string) => (locale: Locale) => url + encodeURIComponent(installPrompt[locale]);

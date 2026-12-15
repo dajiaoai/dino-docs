@@ -16,13 +16,13 @@ description: Install dino-math-explainer to turn math problems or concepts into 
 Use a client that supports Agent Skills. Send your agent this request to install the Skill in your current project.
 
 ```text
-Read https://github.com/dajiaoai/dino-math-explainer/tree/main and follow
+Read https://github.com/dajiaoai/skill-math-explainer/tree/main and follow
 its README to install dino-math-explainer in this project.
 Tell me the version, where it was installed, how to invoke it,
 and whether the client recognized the Skill.
 ```
 
-To install manually, clone the repository or download its source ZIP. Keep the complete `dino-math-explainer` directory, including `SKILL.md`, scripts, references, and assets. For Codex projects, use `.agents/skills/dino-math-explainer/`. For Claude Code projects, use `.claude/skills/dino-math-explainer/`. If your client imports ZIP files, follow the structure specified in the repository README for that client. Confirm that the Skill appears in your target session.
+To install manually, clone the repository or download its source ZIP. Name the skill directory `dino-math-explainer` and keep all its contents, including `SKILL.md`, scripts, references, and assets. For Codex projects, use `.agents/skills/dino-math-explainer/`. For Claude Code projects, use `.claude/skills/dino-math-explainer/`. If your client imports ZIP files, follow the structure specified in the repository README for that client. Confirm that the Skill appears in your target session.
 
 ## Make a lesson
 

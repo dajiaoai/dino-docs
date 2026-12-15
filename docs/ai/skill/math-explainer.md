@@ -16,7 +16,7 @@ description: 用 dino-math-explainer 把数学题或知识点做成可分步演�
 在支持按项目安装技能的 AI 智能体工作台，把这段话发给智能体：
 
 ```text
-请按 https://github.com/dajiaoai/dino-math-explainer 的 README
+请按 https://github.com/dajiaoai/skill-math-explainer 的 README
 把 dino-math-explainer 安装到当前项目，并确认工作台能识别它。
 ```
 
