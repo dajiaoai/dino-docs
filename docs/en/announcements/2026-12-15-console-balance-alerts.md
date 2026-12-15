@@ -14,7 +14,7 @@ Balance alerts are now available in the Dino-GSP Open Platform console. If you u
 
 - **Low credit balance**. After a charge against the credit balance, the console checks the account’s total valid credits. You can set a threshold in credits.
 - **Credit pack running low**. After a charge against a pack, the console checks the percentage of credits remaining in that pack. You can set a percentage threshold.
-- **Credit pack expiring soon**. This alert sends a reminder 24 hours before the pack expires when enabled.
+- **Credit pack expiring soon**. When enabled, this alert sends a reminder within the 24 hours before the pack expires.
 
 ![Balance Alerts tab with three alert rules and adjustable credit and percentage thresholds](/announcements/2026-12-15-console-balance-alerts/balance-alert-rules.png)
 
