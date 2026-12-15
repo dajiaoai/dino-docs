@@ -20,7 +20,10 @@ let revealObserver: IntersectionObserver | undefined;
 const messages = {
   zh: {
     name: '数学动态讲解',
-    headline: ['让数学推理', '一步步看得见。'],
+    headlines: [
+      ['把 数学题', '变成动态演示。'],
+      ['把 知识点', '变成动态讲解。'],
+    ],
     intro: '给 Agent 一道题或一个知识点，先确认怎么讲，再做成课堂上可以逐步推进的交互课件。',
     sketch: '查看三条边的勾股关系',
     install: '安装与使用',
@@ -37,7 +40,7 @@ const messages = {
   },
   en: {
     name: 'Interactive Math',
-    headline: ['Make math visible,', 'step by step.'],
+    headlines: [['Make math visible,', 'step by step.']],
     intro: 'Give your agent a problem or concept. Review the teaching plan, then get an interactive lesson you can step through in class.',
     sketch: 'Explore the Pythagorean relationship',
     install: 'Get the Skill',
@@ -55,8 +58,13 @@ const messages = {
 };
 
 const copy = computed(() => messages[locale.value]);
+const headlineIndex = ref(0);
+const headline = computed(() => copy.value.headlines[headlineIndex.value] ?? copy.value.headlines[0]);
 
 onMounted(() => {
+  // Keep the server and initial browser render in sync, then choose once per visit.
+  headlineIndex.value = Math.floor(Math.random() * copy.value.headlines.length);
+
   if (!landing.value || typeof IntersectionObserver === 'undefined'
     || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -90,10 +98,15 @@ onUnmounted(() => revealObserver?.disconnect());
       <div class="math-shell math-hero-inner">
         <div class="math-hero-copy">
           <p class="math-kicker"><MathExplainerJumpText :text="copy.name" /> <span class="math-hero-skill"><MathExplainerJumpText text="Agent Skill" /></span></p>
-          <h1 id="math-title"><MathExplainerJumpText :text="copy.headline[0]" /><br><em><MathExplainerJumpText :text="copy.headline[1]" /></em></h1>
+          <h1 id="math-title"><MathExplainerJumpText :text="headline[0]" /><br><em><MathExplainerJumpText :text="headline[1]" /></em></h1>
           <p class="math-intro"><MathExplainerJumpText :text="copy.intro" /></p>
           <div class="math-actions">
-            <a class="math-button math-primary" :href="guide"><MathExplainerJumpText :text="copy.install" /></a>
+            <a class="math-button math-primary math-install-link" href="#math-platform-title">
+              <MathExplainerJumpText :text="copy.install" />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </a>
             <a class="math-button math-secondary" href="#math-demo"><MathExplainerJumpText :text="copy.tryDemo" /></a>
           </div>
         </div>
@@ -125,12 +138,12 @@ onUnmounted(() => revealObserver?.disconnect());
     </section>
 
     <MathExplainerCaseGallery :locale="locale" />
-    <MathExplainerPlatforms :locale="locale" />
+    <MathExplainerPlatforms :locale="locale" :guide="guide" />
 
     <section class="math-shell math-close" aria-labelledby="math-close-title">
       <h2 id="math-close-title"><MathExplainerJumpText :text="copy.closeTitle" /></h2>
       <div class="math-actions">
-        <a class="math-button math-primary" :href="guide"><MathExplainerJumpText :text="copy.install" /></a>
+        <a class="math-button math-primary" href="#math-platform-title"><MathExplainerJumpText :text="copy.install" /></a>
         <a class="math-button math-secondary" :href="repository"><MathExplainerJumpText :text="copy.source" /></a>
       </div>
     </section>
