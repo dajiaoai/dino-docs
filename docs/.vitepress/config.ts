@@ -7,6 +7,7 @@ import { encodeMarkdownSource } from './markdownSource';
 
 const HOSTNAME = 'https://open.dajiaoai.com';
 const GA_ID = 'G-ZVQ5PXBPGG';
+const devPort = Number(process.env.DINO_DEV_PORT || 5173);
 
 /**
  * Capture the raw markdown source of every page at transform time so the
@@ -106,12 +107,12 @@ export default defineConfig({
         // `npm run dev` runs each demo on a loopback-only Vite server. Keep
         // the browser on the VitePress origin while retaining demo HMR.
         '/demos/question-bank': {
-          target: 'http://127.0.0.1:5174',
+          target: `http://127.0.0.1:${devPort + 1}`,
           changeOrigin: true,
           ws: true,
         },
         '/demos/smart-classroom': {
-          target: 'http://127.0.0.1:5175',
+          target: `http://127.0.0.1:${devPort + 2}`,
           changeOrigin: true,
           ws: true,
         },

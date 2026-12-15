@@ -2,6 +2,10 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const npm = 'npm';
+const port = Number(process.env.DINO_DEV_PORT || 5173);
+if (!Number.isInteger(port) || port < 1 || port > 65533) {
+  throw new Error('DINO_DEV_PORT must be an integer from 1 to 65533. The demos use the next two ports.');
+}
 const root = fileURLToPath(new URL('..', import.meta.url));
 if (process.argv.includes('--uet')) process.env.DINO_UET_DEV = '1';
 console.log(`Microsoft UET: ${process.env.DINO_UET_DEV === '1' ? 'enabled (187264185)' : 'disabled (enable with npm run dev:uet)'}`);
@@ -11,7 +15,7 @@ const commands = [
   {
     name: 'docs',
     command: npm,
-    args: ['run', 'docs:dev', '--', '--port', '5173', '--strictPort'],
+    args: ['run', 'docs:dev', '--', '--port', String(port), '--strictPort'],
   },
   {
     name: 'question-bank demo',
@@ -25,7 +29,7 @@ const commands = [
       '--host',
       '127.0.0.1',
       '--port',
-      '5174',
+      String(port + 1),
       '--strictPort',
     ],
   },
@@ -41,7 +45,7 @@ const commands = [
       '--host',
       '127.0.0.1',
       '--port',
-      '5175',
+      String(port + 2),
       '--strictPort',
     ],
   },
