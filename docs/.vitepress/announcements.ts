@@ -10,6 +10,7 @@ export const announcementTopics = {
   templates: { zh: '风格母版', en: 'Style Templates' },
   billing: { zh: '账户与计费', en: 'Account & Billing' },
   teaching: { zh: '数学教学', en: 'Math Teaching' },
+  'interactive-lessons': { zh: '动态课件', en: 'Interactive Lessons' },
 } as const;
 export type AnnouncementTopic = keyof typeof announcementTopics;
 

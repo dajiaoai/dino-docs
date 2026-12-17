@@ -1,10 +1,10 @@
 ---
-title: SDK 2.x Presentation Mode
+title: SDK 2.x Presentation Mode Integration
 description: Look up presentation setup options, slide controls, and events
 outline: 2
 ---
 
-# Presentation Mode
+# Presentation Mode Integration
 
 Embed a Dino-GSP board in a question bank, lesson, or other host application. Select a method to jump to its inputs, return value, and example on this page.
 
@@ -83,29 +83,9 @@ if (count > 1) {
 }
 ```
 
-## Interactive lesson playback controls {#reveal-playback}
+<span id="reveal-playback"></span>
 
-Starting with SDK **2.18.0**, host applications can control the playback steps of an embedded interactive lesson. The embedded page must support these commands. Requests may time out on older pages. The standard authorization rules apply. [SDK authorization](./auth)
-
-| Method | Behavior |
-| --- | --- |
-| `nextStep(options?: { skipAnimation?: boolean })` | Plays the next step's animation by default. Pass `{ skipAnimation: true }` to apply the step's end state directly. Once all steps on the current slide have completed, the next call moves to the start of the next slide. |
-| `previousStep()` | Goes back one step. From the start of a slide, it moves to the end of the previous slide. |
-| `seekReveal(target: string)` | Jumps without animation to `'start'`, `'end'`, or a step number such as `'2.5'` on the current slide. |
-
-All three methods return `Promise<PresentationPlaybackResult>`, with a result of `{ applied: boolean }`. A result of `applied: false` indicates that the command did not take effect, for example at a presentation boundary or when navigation interrupted the command.
-
-Seeking by step number applies all steps up to and including that number. If the target number is absent, `applied: true` means the seek reached the last step before that number, or the start of the slide if no earlier step exists.
-
-```typescript
-await presentation.switchSlide(1);
-const { applied } = await presentation.seekReveal('2.5');
-if (applied) {
-  // Preview the lesson at the resulting playback position.
-}
-```
-
-Try the default lesson or enter a share ID of your own. [Open the interactive lesson playback example](https://dajiaoai.github.io/algeo-sdk/examples/21-reveal-playback.html)
+For advancing, stepping back, or jumping to a specific step, see [Interactive Lesson Playback](./lesson-playback).
 
 ## UI and Master Templates `presentation.mode`
 

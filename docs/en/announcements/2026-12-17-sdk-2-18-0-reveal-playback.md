@@ -3,12 +3,14 @@ title: SDK 2.18.0 adds interactive lesson playback controls
 description: Step forward or back, skip animations, and jump to a specific step in an embedded lesson.
 date: "2026-12-17"
 modules: [sdk]
-topics: [teaching]
+topics: [interactive-lessons]
 ---
 
 # SDK 2.18.0 adds interactive lesson playback controls
 
 Algeo SDK 2.18.0 adds playback controls for embedded interactive lessons. Question banks and teaching apps can add their own Previous and Next buttons. Content production workflows can jump to a step and preview the slide as it appears after that step completes.
+
+![The online example plays the next step, jumps to step 2, and skips the following animation](/announcements/2026-12-17-sdk-2-18-0-reveal-playback-images/playback-demo.gif)
 
 | Method | Use |
 | --- | --- |
@@ -21,4 +23,4 @@ Algeo SDK 2.18.0 adds playback controls for embedded interactive lessons. Questi
 Try the default presentation in the online example, or enter a share ID of your own. Use SDK 2.18.0 or later for your integration. If you self-host your embedded page, make sure it supports these playback commands.
 
 - [Interactive lesson playback example](https://dajiaoai.github.io/algeo-sdk/examples/21-reveal-playback.html)
-- [Presentation mode API reference](/en/sdk/2/presentation#reveal-playback)
+- [Interactive lesson playback API reference](/en/sdk/2/lesson-playback)

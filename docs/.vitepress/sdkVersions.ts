@@ -63,7 +63,17 @@ export function createSdkSidebar(
         },
         {
           text: isEnglish ? 'Presentation Mode' : '演示模式',
-          link: getStableV2Path(localePrefix, 'presentation'),
+          collapsed: true,
+          items: [
+            {
+              text: isEnglish ? 'Presentation Mode Integration' : '演示模式接入',
+              link: getStableV2Path(localePrefix, 'presentation'),
+            },
+            {
+              text: isEnglish ? 'Interactive Lesson Playback' : '动态课件播放',
+              link: getStableV2Path(localePrefix, 'lesson-playback'),
+            },
+          ],
         },
 
         {

@@ -1,10 +1,10 @@
 ---
-title: SDK 2.x 演示模式
+title: SDK 2.x 演示模式接入
 description: 查询演示模式的初始化参数、画板控制方法与事件
 outline: 2
 ---
 
-# 演示模式
+# 演示模式接入
 
 将大角几何画板嵌入题库、课件等应用。按章节查找方法，点击方法名可跳到本节的输入、返回值和示例。
 
@@ -83,29 +83,9 @@ if (count > 1) {
 }
 ```
 
-## 动态课件播放控制 {#reveal-playback}
+<span id="reveal-playback"></span>
 
-自 SDK **2.18.0** 起，宿主可以控制嵌入课件的播放步骤。嵌入演示页须支持相应指令，旧版页面可能返回请求超时。调用沿用现有鉴权规则。[SDK 鉴权说明](./auth)
-
-| 方法 | 行为 |
-| --- | --- |
-| `nextStep(options?: { skipAnimation?: boolean })` | 默认播放下一步动画。传 `{ skipAnimation: true }` 直接应用该步的结束状态。当前画板的步骤全部完成后，再调用会进入下一张画板的起始状态。 |
-| `previousStep()` | 回退一步。当前画板处于起始状态时，回到上一张画板的结束状态。 |
-| `seekReveal(target: string)` | 跳过动画，定位到当前画板的起点（`'start'`）、终点（`'end'`）或指定步骤编号（如 `'2.5'`）。 |
-
-三种方法均返回 `Promise<PresentationPlaybackResult>`，结果为 `{ applied: boolean }`。`applied: false` 表示操作未生效，例如已到达演示边界或操作被其他导航打断。
-
-按编号定位时，会应用截至该编号的所有步骤。如果目标编号不存在，`applied: true` 表示已停在该编号之前的最后一步。前面没有步骤时，则停在画板起点。
-
-```typescript
-await presentation.switchSlide(1);
-const { applied } = await presentation.seekReveal('2.5');
-if (applied) {
-  // 此时可以预览定位后的课件画面。
-}
-```
-
-可用默认课件或输入自己的分享 ID 进行体验。[打开动态课件播放控制示例](https://dajiaoai.github.io/algeo-sdk/examples/21-reveal-playback.html)
+播放、回退和定位到指定课件步骤的用法见[动态课件播放](./lesson-playback)。
 
 ## 界面与母版 `presentation.mode`
 
