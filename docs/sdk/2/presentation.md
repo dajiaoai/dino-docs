@@ -83,6 +83,30 @@ if (count > 1) {
 }
 ```
 
+## 动态课件播放控制 {#reveal-playback}
+
+自 SDK **2.18.0** 起，宿主可以控制内嵌演示的 Reveal 步骤。调用沿用[鉴权规则](./auth)，并要求嵌入演示页支持相应指令。旧版嵌入页可能返回请求超时。
+
+| 方法 | 行为 |
+| --- | --- |
+| `nextStep(options?: { skipAnimation?: boolean })` | 默认播放下一步动画。传 `{ skipAnimation: true }` 直接应用该步的结束状态。当前画板的步骤全部完成后，再调用会进入下一张画板的起始状态。 |
+| `previousStep()` | 回退一步。当前画板处于起始状态时，回到上一张画板的结束状态。 |
+| `seekReveal(target: string)` | 跳过动画，定位到当前画板的 `'start'`、`'end'`，或指定 Reveal ID（如 `'2.5'`）对应的状态。 |
+
+三种方法均返回 `Promise<PresentationPlaybackResult>`，结果为 `{ applied: boolean }`。`applied: false` 表示操作未生效，例如已到达演示边界或操作被其他导航打断。
+
+按 ID 定位时，会应用按 Reveal 顺序排在目标之前和等于目标的所有步骤。目标 ID 可以不在当前画板中，因此 `applied: true` 表示定位成功，也可能落在目标之前的状态。
+
+```typescript
+await presentation.switchSlide(1);
+const { applied } = await presentation.seekReveal('2.5');
+if (applied) {
+  // 此时可以读取目标 Reveal 状态下的课件画面。
+}
+```
+
+可用默认课件或输入自己的分享 ID 进行体验。[打开动态课件播放控制示例](https://dajiaoai.github.io/algeo-sdk/examples/21-reveal-playback.html)
+
 ## 界面与母版 `presentation.mode`
 
 | 方法 | 用途 | 起始版本 |
